@@ -13,7 +13,7 @@ export async function listUsers({ role } = {}) {      // admin sees all; wardens
   return unwrap(await query)
 }
 
-export const updateMyProfile = async (id, changes) => // only name/phone/department/year/USN are editable
+export const updateMyProfile = async (id, changes) => // only name/phone/department/year/SRN are editable
   unwrap(await supabase.from('profiles').update(changes).eq('id', id).select().single())
 
 export const setUserRole = async (userId, role) =>    // admin promotes/demotes (database checks it)
@@ -58,7 +58,7 @@ export const updateStaff = async (id, changes) =>
 export async function listVisitors({ hostelId } = {}) {
   let query = supabase
     .from('visitors')
-    .select('*, student:profiles!visitors_student_id_fkey(full_name, usn), hostel:hostels(name, code)')
+    .select('*, student:profiles!visitors_student_id_fkey(full_name, srn), hostel:hostels(name, code)')
     .order('entry_time', { ascending: false })        // latest visits first
   if (hostelId) query = query.eq('hostel_id', hostelId)
   return unwrap(await query)

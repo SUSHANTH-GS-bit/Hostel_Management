@@ -66,7 +66,7 @@ export function About() {
 }
 
 const STEPS = [
-  { icon: UserPlus, title: 'Register', text: 'Sign up with your USN and college e-mail, then verify your e-mail.' },
+  { icon: UserPlus, title: 'Register', text: 'Sign up with your SRN and college e-mail, then verify your e-mail.' },
   { icon: Search, title: 'Explore & apply', text: 'Filter rooms by hostel, floor and type, then apply for a free bed.' },
   { icon: ClipboardCheck, title: 'Warden approves', text: 'Your warden reviews the application and allocates the room.' },
   { icon: Home, title: 'Move in', text: 'See your room and roommates, pay fees and raise complaints.' },

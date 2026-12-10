@@ -76,7 +76,7 @@ export default function DashboardLayout() {
             </span>
             <span className="hidden text-left sm:block">
               <span className="block text-sm font-medium text-stone-900">{profile.full_name || profile.email}</span>
-              <span className="block text-xs text-stone-600">{profile.usn || profile.email}</span>
+              <span className="block text-xs text-stone-600">{profile.srn || profile.email}</span>
             </span>
           </button>
         </div>

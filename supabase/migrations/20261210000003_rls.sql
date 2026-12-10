@@ -44,7 +44,7 @@ create policy "profiles: update own (role is protected by trigger)"
 
 -- Column privileges: browsers can only ever edit these profile fields.
 revoke update on public.profiles from anon, authenticated;
-grant update (full_name, phone, department, academic_year, usn) on public.profiles to authenticated;
+grant update (full_name, phone, department, academic_year, srn) on public.profiles to authenticated;
 revoke insert, delete on public.profiles from anon, authenticated;
 
 -- ---------- hostels ---------------------------------------------------
@@ -193,7 +193,7 @@ revoke execute on function public._notify(uuid, text, text, text, text) from aut
 revoke execute on function public._notify_hostel_wardens(uuid, text, text, text, text) from authenticated;
 revoke execute on function public._allocate_bed(uuid, uuid, uuid) from authenticated;
 grant  execute on function public.public_stats() to anon;
-grant  execute on function public.is_usn_available(text) to anon;
+grant  execute on function public.is_srn_available(text) to anon;
 -- Trigger functions run automatically; they never need to be called as an API.
 revoke execute on function public.handle_new_user() from authenticated;
 revoke execute on function public.sync_room_occupancy() from authenticated;

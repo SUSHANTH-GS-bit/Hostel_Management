@@ -27,7 +27,7 @@ export default function UsersPage() {
   const [busy, setBusy] = useState(false)
   const { data, loading, error, reload } = useFetch(() => listUsers({ role }), [role])
 
-  const table = useTable(data, { searchKeys: (u) => [u.full_name, u.email, u.usn, u.department], initialSort: 'full_name', initialDir: 'asc' })
+  const table = useTable(data, { searchKeys: (u) => [u.full_name, u.email, u.srn, u.department], initialSort: 'full_name', initialDir: 'asc' })
 
   const run = async (action, message) => {                      // helper: run, toast, reload
     setBusy(true)
@@ -46,7 +46,7 @@ export default function UsersPage() {
 
   const columns = [
     { key: 'full_name', label: 'Name', sortable: true, render: (u) => <div><p className="font-medium text-stone-900">{u.full_name || '—'}</p><p className="text-xs text-stone-500">{u.email}</p></div> },
-    { key: 'usn', label: 'USN / Dept', sortable: true, render: (u) => u.usn ? <span>{u.usn}<br /><span className="text-xs text-stone-500">{u.department}</span></span> : '—' },
+    { key: 'srn', label: 'SRN / Dept', sortable: true, render: (u) => u.srn ? <span>{u.srn}<br /><span className="text-xs text-stone-500">{u.department}</span></span> : '—' },
     { key: 'role', label: 'Role', sortable: true, render: (u) => u.id === profile.id ? <Badge status="active">{u.role} (you)</Badge> : (
       <select className="input w-auto py-1.5" value={u.role} aria-label={`Role of ${u.full_name}`}
         onChange={(e) => setRoleChange({ user: u, role: e.target.value })}>
@@ -70,7 +70,7 @@ export default function UsersPage() {
       </PageHeader>
       <Card>
         <div className="mb-4 grid gap-3 sm:grid-cols-2">
-          <SearchBox value={table.search} onChange={table.setSearch} placeholder="Name, e-mail, USN…" />
+          <SearchBox value={table.search} onChange={table.setSearch} placeholder="Name, e-mail, SRN…" />
           <Select aria-label="Role" value={role} onChange={(e) => setRole(e.target.value)} placeholder="All roles" options={ROLE_OPTIONS} />
         </div>
         {loading ? <SkeletonRows /> : <DataTable table={table} columns={columns} empty={<EmptyState icon={UserCog} title="No users" />} />}

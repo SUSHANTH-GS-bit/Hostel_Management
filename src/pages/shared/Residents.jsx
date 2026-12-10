@@ -35,7 +35,7 @@ export default function Residents() {
   useRealtime('allocations', () => reload(true))               // changes appear live
 
   const table = useTable(data, {
-    searchKeys: (a) => [a.student?.full_name, a.student?.usn, a.student?.department, a.room?.room_number],
+    searchKeys: (a) => [a.student?.full_name, a.student?.srn, a.student?.department, a.room?.room_number],
     initialSort: 'room.room_number', initialDir: 'asc',
   })
 
@@ -55,7 +55,7 @@ export default function Residents() {
 
   const exportCsv = () => downloadCSV('residents', table.allRows, [   // download what is on screen
     { label: 'Name', value: (a) => a.student?.full_name },
-    { label: 'USN', value: (a) => a.student?.usn },
+    { label: 'SRN', value: (a) => a.student?.srn },
     { label: 'E-mail', value: (a) => a.student?.email },
     { label: 'Phone', value: (a) => a.student?.phone },
     { label: 'Department', value: (a) => a.student?.department },
@@ -67,7 +67,7 @@ export default function Residents() {
 
   const columns = [
     { key: 'student.full_name', label: 'Student', sortable: true, render: (a) => (
-      <div><p className="font-medium text-stone-900">{a.student?.full_name}</p><p className="text-xs text-stone-500">{a.student?.usn}</p></div>) },
+      <div><p className="font-medium text-stone-900">{a.student?.full_name}</p><p className="text-xs text-stone-500">{a.student?.srn}</p></div>) },
     { key: 'student.department', label: 'Department', sortable: true, render: (a) => <span>{a.student?.department}<br /><span className="text-xs text-stone-500">Year {a.student?.academic_year}</span></span> },
     { key: 'student.phone', label: 'Contact', render: (a) => <span className="text-xs">{a.student?.phone}<br />{a.student?.email}</span> },
     { key: 'room.room_number', label: 'Room', sortable: true, render: (a) => `${a.hostel?.code} · ${a.room?.room_number}` },
@@ -85,7 +85,7 @@ export default function Residents() {
         <Button icon={UserPlus} onClick={() => setAllocOpen(true)}>Allocate room</Button>
       </PageHeader>
       <Card>
-        <div className="mb-4 max-w-sm"><SearchBox value={table.search} onChange={table.setSearch} placeholder="Name, USN, department, room…" /></div>
+        <div className="mb-4 max-w-sm"><SearchBox value={table.search} onChange={table.setSearch} placeholder="Name, SRN, department, room…" /></div>
         {loading ? <SkeletonRows /> : <DataTable table={table} columns={columns} empty={<EmptyState icon={Users} title="No residents yet" />} />}
       </Card>
 
@@ -134,7 +134,7 @@ function AllocateDialog({ open, hostels, onClose, onDone, toast }) {
     <Modal open={open} onClose={onClose} title="Allocate a room">
       <div className="space-y-4">
         <Select label="Student (without a room)" value={studentId} onChange={(e) => setStudentId(e.target.value)} placeholder="Select student"
-          options={(data?.students || []).map((s) => ({ value: s.id, label: `${s.full_name} (${s.usn || s.email})` }))} />
+          options={(data?.students || []).map((s) => ({ value: s.id, label: `${s.full_name} (${s.srn || s.email})` }))} />
         <Select label="Room with a free bed" value={roomId} onChange={(e) => setRoomId(e.target.value)} placeholder="Select room"
           options={(data?.rooms || []).map((r) => ({ value: r.id, label: `${r.hostel.code} · ${r.room_number} (${r.capacity - r.occupied} free)` }))} />
         <p className="text-xs text-stone-500">Wardens only see students who applied to their hostels. Admins can allocate anyone.</p>

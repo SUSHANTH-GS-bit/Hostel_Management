@@ -9,7 +9,7 @@ const unwrap = ({ data, error }) => {                 // throw on error, else re
 export async function listFees({ studentId, status } = {}) {   // dues (student: own, admin: all)
   let query = supabase
     .from('fees')
-    .select('*, student:profiles!fees_student_id_fkey(full_name, usn, email), hostel:hostels(name, code)')
+    .select('*, student:profiles!fees_student_id_fkey(full_name, srn, email), hostel:hostels(name, code)')
     .order('due_date')                                          // earliest due date first
   if (studentId) query = query.eq('student_id', studentId)      // one student
   if (status) query = query.eq('status', status)                // pending / paid
@@ -19,7 +19,7 @@ export async function listFees({ studentId, status } = {}) {   // dues (student:
 export async function listPayments({ studentId } = {}) {       // payment history
   let query = supabase
     .from('payments')
-    .select('*, fee:fees(title), student:profiles!payments_student_id_fkey(full_name, usn)')
+    .select('*, fee:fees(title), student:profiles!payments_student_id_fkey(full_name, srn)')
     .order('paid_at', { ascending: false })                     // newest first
   if (studentId) query = query.eq('student_id', studentId)
   return unwrap(await query)

@@ -59,14 +59,14 @@ begin
   admin_id := pg_temp.demo_user('admin' || dom, pw, '{"full_name":"Dr. Anil Kumar","phone":"9880011001"}');
   w_abh := pg_temp.demo_user('warden.abh' || dom, pw, '{"full_name":"Rajesh Nair","phone":"9880011002"}');
   w_kcg := pg_temp.demo_user('warden.kcg' || dom, pw, '{"full_name":"Sunita Rao","phone":"9880011003"}');
-  s1 := pg_temp.demo_user('arjun' || dom,  pw, '{"full_name":"Arjun Mehta","usn":"1HH23CS001","phone":"9900000001","department":"Computer Science","academic_year":"2"}');
-  s2 := pg_temp.demo_user('rahul' || dom,  pw, '{"full_name":"Rahul Verma","usn":"1HH23EC014","phone":"9900000002","department":"Electronics & Communication","academic_year":"2"}');
-  s3 := pg_temp.demo_user('karthik' || dom,pw, '{"full_name":"Karthik S","usn":"1HH22ME031","phone":"9900000003","department":"Mechanical","academic_year":"3"}');
-  s4 := pg_temp.demo_user('ananya' || dom, pw, '{"full_name":"Ananya Iyer","usn":"1HH23IS007","phone":"9900000004","department":"Information Science","academic_year":"2"}');
-  s5 := pg_temp.demo_user('sneha' || dom,  pw, '{"full_name":"Sneha Patil","usn":"1HH24CS052","phone":"9900000005","department":"Computer Science","academic_year":"1"}');
-  s6 := pg_temp.demo_user('rohan' || dom,  pw, '{"full_name":"Rohan Das","usn":"1HH24CV009","phone":"9900000006","department":"Civil","academic_year":"1"}');
-  s7 := pg_temp.demo_user('meera' || dom,  pw, '{"full_name":"Meera Nair","usn":"1HH23AI021","phone":"9900000007","department":"Artificial Intelligence & ML","academic_year":"2"}');
-  s8 := pg_temp.demo_user('vikram' || dom, pw, '{"full_name":"Vikram Joshi","usn":"1HH25CS003","phone":"9900000008","department":"Computer Science","academic_year":"1"}');
+  s1 := pg_temp.demo_user('arjun' || dom,  pw, '{"full_name":"Arjun Mehta","srn":"R23CS001","phone":"9900000001","department":"Computer Science","academic_year":"2"}');
+  s2 := pg_temp.demo_user('rahul' || dom,  pw, '{"full_name":"Rahul Verma","srn":"R23EC014","phone":"9900000002","department":"Electronics & Communication","academic_year":"2"}');
+  s3 := pg_temp.demo_user('karthik' || dom,pw, '{"full_name":"Karthik S","srn":"R22ME031","phone":"9900000003","department":"Mechanical","academic_year":"3"}');
+  s4 := pg_temp.demo_user('ananya' || dom, pw, '{"full_name":"Ananya Iyer","srn":"R23IS007","phone":"9900000004","department":"Information Science","academic_year":"2"}');
+  s5 := pg_temp.demo_user('sneha' || dom,  pw, '{"full_name":"Sneha Patil","srn":"R24CS052","phone":"9900000005","department":"Computer Science","academic_year":"1"}');
+  s6 := pg_temp.demo_user('rohan' || dom,  pw, '{"full_name":"Rohan Das","srn":"R24CV009","phone":"9900000006","department":"Civil","academic_year":"1"}');
+  s7 := pg_temp.demo_user('meera' || dom,  pw, '{"full_name":"Meera Nair","srn":"R23AI021","phone":"9900000007","department":"Artificial Intelligence & ML","academic_year":"2"}');
+  s8 := pg_temp.demo_user('vikram' || dom, pw, '{"full_name":"Vikram Joshi","srn":"R25CS003","phone":"9900000008","department":"Computer Science","academic_year":"1"}');
 
   -- 2. Promote staff (allowed here because the SQL editor has no auth.uid()) --
   update public.profiles set role = 'admin'  where id = admin_id;

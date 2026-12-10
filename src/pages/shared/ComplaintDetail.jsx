@@ -61,7 +61,7 @@ export default function ComplaintDetail() {
             <dl className="mt-5 grid gap-3 text-sm sm:grid-cols-2">
               <div><dt className="text-stone-500">Category</dt><dd className="text-stone-900">{titleCase(c.category)}</dd></div>
               <div><dt className="text-stone-500">Assigned staff</dt><dd className="text-stone-900">{c.staff ? `${c.staff.name} (${titleCase(c.staff.specialization)})` : 'Not assigned yet'}</dd></div>
-              {isStaff && <div><dt className="text-stone-500">Student</dt><dd className="text-stone-900">{c.student.full_name} · {c.student.usn}</dd></div>}
+              {isStaff && <div><dt className="text-stone-500">Student</dt><dd className="text-stone-900">{c.student.full_name} · {c.student.srn}</dd></div>}
               {isStaff && <div><dt className="text-stone-500">Contact</dt><dd className="text-stone-900">{c.student.phone || c.student.email}</dd></div>}
             </dl>
             {c.resolution_notes && (

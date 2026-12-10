@@ -15,8 +15,9 @@ export const password = (v) => {                              // password streng
 export const phone = (v) =>                                   // Indian 10-digit mobile number
   /^[6-9]\d{9}$/.test(String(v).trim()) ? '' : 'Enter a valid 10-digit mobile number'
 
-export const usn = (v) =>                                     // University Seat Number, e.g. 1HH23CS001
-  /^[0-9][A-Z]{2}\d{2}[A-Z]{2,3}\d{3}$/i.test(String(v).trim()) ? '' : 'USN should look like 1HH23CS001'
+// SRN (Student Registration Number), e.g. R25EH135 = 1 letter + 2-digit year + 2 letters (branch) + 3 digits
+export const srn = (v) =>
+  /^[A-Z]\d{2}[A-Z]{2}\d{3}$/i.test(String(v).trim()) ? '' : 'SRN should look like R25EH135'
 
 // Run all rules: validate(values, { email: [required('E-mail'), email] }) → { email: 'message' }
 export function validate(values, schema) {

@@ -34,7 +34,7 @@ export default function FeesAdmin() {
   }, [])
 
   const fees = (data?.fees || []).filter((f) => !statusFilter || (statusFilter === 'overdue' ? isOverdue(f) : f.status === statusFilter))
-  const feeTable = useTable(fees, { searchKeys: (f) => [f.student?.full_name, f.student?.usn, f.title], initialSort: 'due_date', initialDir: 'asc' })
+  const feeTable = useTable(fees, { searchKeys: (f) => [f.student?.full_name, f.student?.srn, f.title], initialSort: 'due_date', initialDir: 'asc' })
   const payTable = useTable(data?.payments, { searchKeys: (p) => [p.student?.full_name, p.transaction_ref, p.fee?.title], initialSort: 'paid_at' })
 
   const run = async (action, message) => {                      // helper: run, toast, reload
@@ -86,12 +86,12 @@ export default function FeesAdmin() {
       {loading ? <SkeletonRows /> : tab === 'Dues' ? (
         <Card>
           <div className="mb-4 grid gap-3 sm:grid-cols-2">
-            <SearchBox value={feeTable.search} onChange={feeTable.setSearch} placeholder="Student, USN or fee…" />
+            <SearchBox value={feeTable.search} onChange={feeTable.setSearch} placeholder="Student, SRN or fee…" />
             <Select aria-label="Status" value={statusFilter} onChange={(e) => setStatusFilter(e.target.value)} placeholder="All dues"
               options={[{ value: 'pending', label: 'Pending' }, { value: 'overdue', label: 'Overdue' }, { value: 'paid', label: 'Paid' }]} />
           </div>
           <DataTable table={feeTable} empty={<EmptyState icon={Wallet} title="No dues" />} columns={[
-            { key: 'student.full_name', label: 'Student', sortable: true, render: (f) => <span className="text-stone-900">{f.student?.full_name}<br /><span className="text-xs text-stone-500">{f.student?.usn}</span></span> },
+            { key: 'student.full_name', label: 'Student', sortable: true, render: (f) => <span className="text-stone-900">{f.student?.full_name}<br /><span className="text-xs text-stone-500">{f.student?.srn}</span></span> },
             { key: 'title', label: 'Fee', sortable: true, render: (f) => <span>{f.title}<br /><span className="text-xs text-stone-500">{f.hostel?.code}</span></span> },
             { key: 'amount', label: 'Amount', sortable: true, render: (f) => formatCurrency(f.amount) },
             { key: 'due_date', label: 'Due', sortable: true, render: (f) => formatDate(f.due_date) },
@@ -117,7 +117,7 @@ export default function FeesAdmin() {
           <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
             <div className="w-full max-w-sm"><SearchBox value={payTable.search} onChange={payTable.setSearch} placeholder="Student, reference…" /></div>
             <Button variant="secondary" icon={Download} disabled={!payTable.total} onClick={() => downloadCSV('payments', payTable.allRows, [
-              { label: 'Date', value: (p) => p.paid_at }, { label: 'Student', value: (p) => p.student?.full_name }, { label: 'USN', value: (p) => p.student?.usn },
+              { label: 'Date', value: (p) => p.paid_at }, { label: 'Student', value: (p) => p.student?.full_name }, { label: 'SRN', value: (p) => p.student?.srn },
               { label: 'Fee', value: (p) => p.fee?.title }, { label: 'Amount', value: (p) => p.amount }, { label: 'Method', value: (p) => p.method },
               { label: 'Reference', value: (p) => p.transaction_ref }, { label: 'Demo', value: (p) => (p.is_demo ? 'yes' : 'no') }])}>Export CSV</Button>
           </div>

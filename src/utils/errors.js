@@ -6,7 +6,7 @@ export function friendlyError(err) {
   if (/Invalid login credentials/i.test(msg)) return 'Incorrect e-mail or password'
   if (/Email not confirmed/i.test(msg)) return 'Please verify your e-mail first – check your inbox'
   if (/User already registered/i.test(msg)) return 'An account with this e-mail already exists'
-  if (/profiles_usn_key|Database error saving new user/i.test(msg)) return 'This USN is already registered'
+  if (/profiles_srn_key|Database error saving new user/i.test(msg)) return 'This SRN is already registered'
   if (/rooms_hostel_id_room_number_key/i.test(msg)) return 'A room with this number already exists in the hostel'
   if (/hostels_(name|code)_key/i.test(msg)) return 'A hostel with this name or code already exists'
   if (/rooms_occupancy_check/i.test(msg)) return 'Capacity cannot be lower than the students already in the room'

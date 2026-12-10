@@ -72,22 +72,22 @@ console.log('Registration & roles')
 const admin = await newUser('admin@demo.edu', { full_name: 'Admin', role: 'admin' })
 const wABH = await newUser('warden.abh@demo.edu', { full_name: 'Warden ABH' })
 const wKCG = await newUser('warden.kcg@demo.edu', { full_name: 'Warden KCG' })
-const s1 = await newUser('s1@demo.edu', { full_name: 'Student One', usn: '1hh23cs001', academic_year: '2', role: 'admin' })
-const s2 = await newUser('s2@demo.edu', { full_name: 'Student Two', usn: '1HH23CS002' })
-const s3 = await newUser('s3@demo.edu', { full_name: 'Student Three', usn: '1HH23CS003' })
-const s4 = await newUser('s4@demo.edu', { full_name: 'Student Four', usn: '1HH23CS004' })
+const s1 = await newUser('s1@demo.edu', { full_name: 'Student One', srn: 'r25eh135', academic_year: '2', role: 'admin' })
+const s2 = await newUser('s2@demo.edu', { full_name: 'Student Two', srn: 'R25EH136' })
+const s3 = await newUser('s3@demo.edu', { full_name: 'Student Three', srn: 'R25EH137' })
+const s4 = await newUser('s4@demo.edu', { full_name: 'Student Four', srn: 'R25EH138' })
 
 const p1 = (await db.query('select * from profiles where id = $1', [s1])).rows[0]
 ok(p1.role === 'student', 'sign-up metadata role:"admin" is ignored → student')
-ok(p1.usn === '1HH23CS001' && p1.academic_year === 2, 'USN upper-cased, year parsed')
-await expectError(newUser('dup@demo.edu', { usn: '1HH23CS001' }), /duplicate|unique/i, 'duplicate USN rejected')
-ok((await one(null, `select public.is_usn_available('1hh23cs001') v`)).v === false, 'is_usn_available (anon) works')
+ok(p1.srn === 'R25EH135' && p1.academic_year === 2, 'SRN upper-cased, year parsed')
+await expectError(newUser('dup@demo.edu', { srn: 'R25EH135' }), /duplicate|unique/i, 'duplicate SRN rejected')
+ok((await one(null, `select public.is_srn_available('r25eh135') v`)).v === false, 'is_srn_available (anon) works')
 
 await expectError(as(s1, `update profiles set role = 'admin' where id = $1`, [s1]), /permission denied/i,
   'student cannot change own role')
 await as(s1, `update profiles set phone = '9999999999' where id = $1`, [s1])
 ok((await db.query('select phone from profiles where id=$1', [s1])).rows[0].phone === '9999999999', 'student edits own phone')
-await expectError(as(s1, `update profiles set usn = 'X1' where id = $1`, [s1]), /administrator/i, 'student cannot change USN once set')
+await expectError(as(s1, `update profiles set srn = 'X1' where id = $1`, [s1]), /administrator/i, 'student cannot change SRN once set')
 
 await db.query(`update profiles set role = 'admin' where id = $1`, [admin]) // bootstrap via SQL editor
 await expectError(as(s1, `select admin_set_role($1, 'warden')`, [s2]), /Only admins/, 'student cannot call admin_set_role')

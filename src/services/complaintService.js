@@ -8,7 +8,7 @@ const unwrap = ({ data, error }) => {                 // throw on error, else re
 
 // Columns we need for complaint lists.
 const LIST_COLUMNS = `*,
-  student:profiles!complaints_student_id_fkey(full_name, usn),
+  student:profiles!complaints_student_id_fkey(full_name, srn),
   room:rooms(room_number),
   hostel:hostels(name, code),
   staff:maintenance_staff(name, specialization, phone),
@@ -28,7 +28,7 @@ export async function getComplaint(id) {
     await supabase
       .from('complaints')
       .select(`*,
-        student:profiles!complaints_student_id_fkey(full_name, usn, email, phone),
+        student:profiles!complaints_student_id_fkey(full_name, srn, email, phone),
         room:rooms(room_number, floor),
         hostel:hostels(id, name, code),
         staff:maintenance_staff(id, name, specialization, phone),

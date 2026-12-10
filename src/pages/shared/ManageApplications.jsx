@@ -31,7 +31,7 @@ export default function ManageApplications() {
 
   useRealtime('applications', () => reload(true))               // new application → appears instantly
 
-  const table = useTable(data, { searchKeys: (a) => [a.student?.full_name, a.student?.usn, a.room?.room_number], initialSort: 'created_at', initialDir: 'asc' })
+  const table = useTable(data, { searchKeys: (a) => [a.student?.full_name, a.student?.srn, a.room?.room_number], initialSort: 'created_at', initialDir: 'asc' })
 
   const openDecision = (app, type) => { setDecision({ app, type }); setReason('') }
 
@@ -55,7 +55,7 @@ export default function ManageApplications() {
   const columns = [
     { key: 'student.full_name', label: 'Student', sortable: true, render: (a) => (
       <div><p className="font-medium text-stone-900">{a.student?.full_name}</p>
-        <p className="text-xs text-stone-500">{a.student?.usn} · {a.student?.department} · Yr {a.student?.academic_year}</p></div>) },
+        <p className="text-xs text-stone-500">{a.student?.srn} · {a.student?.department} · Yr {a.student?.academic_year}</p></div>) },
     { key: 'room.room_number', label: 'Room', sortable: true, render: (a) => (
       <div><p>{a.hostel.code} · {a.room.room_number}</p>
         <p className="text-xs text-stone-500">{titleCase(a.room.room_type)} · {a.room.occupied}/{a.room.capacity} filled</p></div>) },
@@ -80,7 +80,7 @@ export default function ManageApplications() {
       </PageHeader>
       <Card>
         <div className="mb-4 grid gap-3 sm:grid-cols-2">
-          <SearchBox value={table.search} onChange={table.setSearch} placeholder="Student, USN or room…" />
+          <SearchBox value={table.search} onChange={table.setSearch} placeholder="Student, SRN or room…" />
           <Select aria-label="Status" value={status} onChange={(e) => setStatus(e.target.value)} placeholder="All statuses" options={STATUS_OPTIONS} />
         </div>
         {loading ? <SkeletonRows /> : (
@@ -94,7 +94,7 @@ export default function ManageApplications() {
         {decision && (
           <>
             <p className="text-sm text-stone-700">
-              {decision.app.student.full_name} ({decision.app.student.usn}) → room {decision.app.room.room_number}, {decision.app.hostel.name}.
+              {decision.app.student.full_name} ({decision.app.student.srn}) → room {decision.app.room.room_number}, {decision.app.hostel.name}.
             </p>
             <div className="mt-4">
               <Textarea label={decision.type === 'rejected' ? 'Reason (required, shown to the student)' : 'Message to the student (optional)'}

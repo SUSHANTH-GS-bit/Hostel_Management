@@ -135,7 +135,7 @@ The whole function runs as one transaction: if anything fails, nothing is saved.
 ### Security
 
 - **RLS is enabled on every table.** Policies use helper functions: `is_admin()`, `is_warden_of(hostel)`, `can_manage_hostel(hostel)`.
-- **Students can never make themselves admin.** The sign-up trigger always creates `role = 'student'` (ignoring anything sent from the browser), and browsers may only update `full_name, phone, department, academic_year, usn`. Role changes go through `admin_set_role`, which checks that the caller is an admin.
+- **Students can never make themselves admin.** The sign-up trigger always creates `role = 'student'` (ignoring anything sent from the browser), and browsers may only update `full_name, phone, department, academic_year, srn`. Role changes go through `admin_set_role`, which checks that the caller is an admin.
 - **Workflow writes go through RPC functions** that check the caller's role (apply, approve, complain, pay …). Tables like `allocations`, `payments` and `notifications` have no insert policy at all.
 - **Complaint photos** live in a **private** bucket under `<student-id>/<complaint-id>/…`. Storage policies let a student upload only into their own folder. Only the owner, that hostel's wardens and admins can read a photo, and the app shows it through **signed URLs** that expire after 1 hour. File type (JPG/PNG/WebP) and size (5 MB) are checked in the browser, the bucket and the database.
 - The **service-role key is never in the frontend**: only the Edge Function uses it, on Supabase's servers.

@@ -28,7 +28,7 @@ const REPORTS = [
     id: 'residents', title: 'Residents', text: 'Students with an active room allocation.',
     load: () => listAllocations({ status: 'active' }),
     columns: [
-      { label: 'Name', value: (a) => a.student?.full_name }, { label: 'USN', value: (a) => a.student?.usn }, { label: 'E-mail', value: (a) => a.student?.email },
+      { label: 'Name', value: (a) => a.student?.full_name }, { label: 'SRN', value: (a) => a.student?.srn }, { label: 'E-mail', value: (a) => a.student?.email },
       { label: 'Phone', value: (a) => a.student?.phone }, { label: 'Department', value: (a) => a.student?.department },
       { label: 'Hostel', value: (a) => a.hostel?.name }, { label: 'Room', value: (a) => a.room?.room_number }, { label: 'Since', value: (a) => a.start_date },
     ],
@@ -37,7 +37,7 @@ const REPORTS = [
     id: 'applications', title: 'Applications', text: 'All room applications and decisions.',
     load: () => listApplications({}),
     columns: [
-      { label: 'Applied', value: (a) => a.created_at }, { label: 'Student', value: (a) => a.student?.full_name }, { label: 'USN', value: (a) => a.student?.usn },
+      { label: 'Applied', value: (a) => a.created_at }, { label: 'Student', value: (a) => a.student?.full_name }, { label: 'SRN', value: (a) => a.student?.srn },
       { label: 'Hostel', value: (a) => a.hostel?.name }, { label: 'Room', value: (a) => a.room?.room_number }, { label: 'Status', value: (a) => a.status },
       { label: 'Reason', value: (a) => a.decision_reason },
     ],
@@ -56,7 +56,7 @@ const REPORTS = [
     id: 'dues', title: 'Pending dues', text: 'Unpaid fees with due dates – useful for reminders.',
     load: () => listFees({ status: 'pending' }),
     columns: [
-      { label: 'Student', value: (f) => f.student?.full_name }, { label: 'USN', value: (f) => f.student?.usn }, { label: 'E-mail', value: (f) => f.student?.email },
+      { label: 'Student', value: (f) => f.student?.full_name }, { label: 'SRN', value: (f) => f.student?.srn }, { label: 'E-mail', value: (f) => f.student?.email },
       { label: 'Fee', value: (f) => f.title }, { label: 'Amount', value: (f) => f.amount }, { label: 'Due date', value: (f) => f.due_date },
     ],
   },

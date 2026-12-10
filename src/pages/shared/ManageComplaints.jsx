@@ -27,7 +27,7 @@ export default function ManageComplaints() {
   useRealtime('complaints', () => reload(true))                   // any change I can see → refresh
 
   const rows = (data || []).filter((c) => (!status || c.status === status) && (!priority || c.priority === priority))
-  const table = useTable(rows, { searchKeys: (c) => [c.title, c.student?.full_name, c.student?.usn, c.room?.room_number], initialSort: 'created_at' })
+  const table = useTable(rows, { searchKeys: (c) => [c.title, c.student?.full_name, c.student?.srn, c.room?.room_number], initialSort: 'created_at' })
 
   const columns = [
     { key: 'title', label: 'Complaint', sortable: true, render: (c) => (
@@ -37,7 +37,7 @@ export default function ManageComplaints() {
         </p>
         <p className="text-xs text-stone-500">{titleCase(c.category)}</p>
       </div>) },
-    { key: 'student.full_name', label: 'Student', sortable: true, render: (c) => <span>{c.student?.full_name}<br /><span className="text-xs text-stone-500">{c.student?.usn}</span></span> },
+    { key: 'student.full_name', label: 'Student', sortable: true, render: (c) => <span>{c.student?.full_name}<br /><span className="text-xs text-stone-500">{c.student?.srn}</span></span> },
     { key: 'room.room_number', label: 'Room', sortable: true, render: (c) => `${c.hostel.code} · ${c.room?.room_number || '—'}` },
     { key: 'priority', label: 'Priority', sortable: true, render: (c) => <Badge status={c.priority} /> },
     { key: 'status', label: 'Status', sortable: true, render: (c) => <Badge status={c.status} /> },
@@ -53,7 +53,7 @@ export default function ManageComplaints() {
       </PageHeader>
       <Card>
         <div className="mb-4 grid gap-3 sm:grid-cols-3">
-          <SearchBox value={table.search} onChange={table.setSearch} placeholder="Title, student, USN, room…" />
+          <SearchBox value={table.search} onChange={table.setSearch} placeholder="Title, student, SRN, room…" />
           <Select aria-label="Status" value={status} onChange={(e) => setStatus(e.target.value)} placeholder="All statuses" options={COMPLAINT_STATUSES} />
           <Select aria-label="Priority" value={priority} onChange={(e) => setPriority(e.target.value)} placeholder="All priorities" options={PRIORITIES} />
         </div>

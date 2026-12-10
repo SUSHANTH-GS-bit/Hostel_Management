@@ -32,7 +32,7 @@ export async function listApplications({ hostelId, status } = {}) {
   let query = supabase
     .from('applications')
     .select(`*,
-      student:profiles!applications_student_id_fkey(full_name, usn, email, phone, department, academic_year),
+      student:profiles!applications_student_id_fkey(full_name, srn, email, phone, department, academic_year),
       room:rooms(room_number, room_type, capacity, occupied),
       hostel:hostels(name, code)`)                    // student, room and hostel details in one query
     .order('created_at', { ascending: false })         // newest first
@@ -52,7 +52,7 @@ export async function listAllocations({ hostelId, status = 'active' } = {}) {
   let query = supabase
     .from('allocations')
     .select(`*,
-      student:profiles!allocations_student_id_fkey(id, full_name, usn, email, phone, department, academic_year),
+      student:profiles!allocations_student_id_fkey(id, full_name, srn, email, phone, department, academic_year),
       room:rooms(room_number, floor, room_type),
       hostel:hostels(name, code)`)
     .order('created_at', { ascending: false })

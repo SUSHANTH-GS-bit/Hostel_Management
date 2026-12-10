@@ -5,7 +5,7 @@ const appUrl = window.location.origin                               // e.g. http
 
 // Register a new STUDENT. Extra details go into "metadata"; a database
 // trigger copies them into the profiles table and always sets role = student.
-export async function signUpStudent({ fullName, usn, email, password, phone, department, academicYear }) {
+export async function signUpStudent({ fullName, srn, email, password, phone, department, academicYear }) {
   const { data, error } = await supabase.auth.signUp({
     email: email.trim(),                                            // login e-mail
     password,                                                       // chosen password
@@ -13,7 +13,7 @@ export async function signUpStudent({ fullName, usn, email, password, phone, dep
       emailRedirectTo: `${appUrl}/login?verified=1`,                // where the verification link sends them
       data: {                                                       // stored as user metadata
         full_name: fullName.trim(),
-        usn: usn.trim().toUpperCase(),
+        srn: srn.trim().toUpperCase(),
         phone: phone.trim(),
         department,
         academic_year: String(academicYear),
@@ -24,9 +24,9 @@ export async function signUpStudent({ fullName, usn, email, password, phone, dep
   return data                                                       // data.session is null until e-mail is verified
 }
 
-// Check if a USN is free before registering (calls a database function).
-export async function isUsnAvailable(usn) {
-  const { data, error } = await supabase.rpc('is_usn_available', { p_usn: usn }) // RPC = call SQL function
+// Check if an SRN is free before registering (calls a database function).
+export async function isSrnAvailable(srn) {
+  const { data, error } = await supabase.rpc('is_srn_available', { p_srn: srn }) // RPC = call SQL function
   if (error) throw error
   return data                                                       // true / false
 }

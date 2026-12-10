@@ -6,12 +6,12 @@ import AuthLayout from '../../layouts/AuthLayout'
 import { Input, Select } from '../../components/ui/FormFields'
 import Button from '../../components/ui/Button'
 import { useToast } from '../../contexts/ToastContext'
-import { signUpStudent, isUsnAvailable } from '../../services/authService'
+import { signUpStudent, isSrnAvailable } from '../../services/authService'
 import { DEPARTMENTS } from '../../utils/constants'
-import { validate, required, email, password, phone, usn } from '../../utils/validation'
+import { validate, required, email, password, phone, srn } from '../../utils/validation'
 import { friendlyError } from '../../utils/errors'
 
-const EMPTY = { fullName: '', usn: '', email: '', phone: '', department: '', academicYear: '', password: '', confirm: '' }
+const EMPTY = { fullName: '', srn: '', email: '', phone: '', department: '', academicYear: '', password: '', confirm: '' }
 
 export default function Register() {
   const toast = useToast()
@@ -26,7 +26,7 @@ export default function Register() {
     e.preventDefault()
     const found = validate(form, {                              // 1. check every field
       fullName: [required('Full name')],
-      usn: [required('USN'), usn],
+      srn: [required('SRN'), srn],
       email: [required('College e-mail'), email],
       phone: [required('Phone'), phone],
       department: [required('Department')],
@@ -39,8 +39,8 @@ export default function Register() {
 
     setBusy(true)
     try {
-      if (!(await isUsnAvailable(form.usn))) {                  // 2. USN must be unique
-        setErrors({ usn: 'This USN is already registered' })
+      if (!(await isSrnAvailable(form.srn))) {                  // 2. SRN must be unique
+        setErrors({ srn: 'This SRN is already registered' })
         return
       }
       const data = await signUpStudent(form)                    // 3. create the account
@@ -61,7 +61,7 @@ export default function Register() {
     <AuthLayout title="Student registration" subtitle="Create your HostelHub account" wide>
       <form onSubmit={submit} noValidate className="grid gap-4 sm:grid-cols-2">
         <Input label="Full name" name="fullName" value={form.fullName} onChange={change} error={errors.fullName} />
-        <Input label="USN" name="usn" placeholder="1HH23CS001" value={form.usn} onChange={change} error={errors.usn} />
+        <Input label="SRN" name="srn" placeholder="R25EH135" value={form.srn} onChange={change} error={errors.srn} />
         <Input label="College e-mail" name="email" type="email" value={form.email} onChange={change} error={errors.email} />
         <Input label="Phone" name="phone" type="tel" placeholder="9876543210" value={form.phone} onChange={change} error={errors.phone} />
         <Select label="Department" name="department" placeholder="Select department" options={DEPARTMENTS}

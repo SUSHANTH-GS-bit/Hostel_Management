@@ -1,4 +1,4 @@
-// Edit my profile. Role, e-mail and (once set) USN are locked by the database.
+// Edit my profile. Role, e-mail and (once set) SRN are locked by the database.
 import { useState } from 'react'
 import { Save, KeyRound } from 'lucide-react'
 import { PageHeader, Card } from '../../components/ui/Card'
@@ -80,7 +80,7 @@ export default function Profile() {
             <Input label="Full name" name="full_name" value={form.full_name} onChange={change} error={errors.full_name} />
             <Input label="Phone" name="phone" value={form.phone} onChange={change} error={errors.phone} />
             <Input label="E-mail (cannot be changed)" value={profile.email} disabled />
-            {isStudent && <Input label="USN (cannot be changed)" value={profile.usn || ''} disabled />}
+            {isStudent && <Input label="SRN (cannot be changed)" value={profile.srn || ''} disabled />}
             {isStudent && <Select label="Department" name="department" value={form.department} onChange={change} placeholder="Select" options={DEPARTMENTS} />}
             {isStudent && <Select label="Academic year" name="academic_year" value={form.academic_year} onChange={change} placeholder="Select"
               options={['1', '2', '3', '4', '5'].map((y) => ({ value: y, label: `Year ${y}` }))} />}

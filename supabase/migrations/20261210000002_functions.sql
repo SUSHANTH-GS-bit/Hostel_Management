@@ -88,12 +88,12 @@ returns trigger language plpgsql security definer set search_path = public as $$
 declare
   meta jsonb := coalesce(new.raw_user_meta_data, '{}'::jsonb);
 begin
-  insert into public.profiles (id, email, full_name, usn, phone, department, academic_year, role)
+  insert into public.profiles (id, email, full_name, srn, phone, department, academic_year, role)
   values (
     new.id,
     new.email,
     coalesce(trim(meta ->> 'full_name'), ''),
-    nullif(upper(trim(coalesce(meta ->> 'usn', ''))), ''),
+    nullif(upper(trim(coalesce(meta ->> 'srn', ''))), ''),
     nullif(trim(coalesce(meta ->> 'phone', '')), ''),
     nullif(trim(coalesce(meta ->> 'department', '')), ''),
     case when (meta ->> 'academic_year') ~ '^[1-5]$' then (meta ->> 'academic_year')::int end,
@@ -106,17 +106,17 @@ create trigger on_auth_user_created
   after insert on auth.users
   for each row execute function public.handle_new_user();
 
--- Is a USN free? (used by the registration form before sign-up)
-create or replace function public.is_usn_available(p_usn text)
+-- Is a SRN free? (used by the registration form before sign-up)
+create or replace function public.is_srn_available(p_srn text)
 returns boolean language sql stable security definer set search_path = public as $$
-  select not exists (select 1 from public.profiles where usn = upper(trim(p_usn)))
+  select not exists (select 1 from public.profiles where srn = upper(trim(p_srn)))
 $$;
 
 -- ---------------------------------------------------------------------
 -- 2.4 Protect privileged profile columns
 -- ---------------------------------------------------------------------
 -- Users may edit their name/phone/department, but role, active status,
--- e-mail and an already-set USN can only be changed by an admin (or from
+-- e-mail and an already-set SRN can only be changed by an admin (or from
 -- the SQL editor, where auth.uid() is null).
 create or replace function public.protect_profile_columns()
 returns trigger language plpgsql security definer set search_path = public as $$
@@ -127,8 +127,8 @@ begin
   if new.role is distinct from old.role
      or new.is_active is distinct from old.is_active
      or new.email is distinct from old.email
-     or (old.usn is not null and new.usn is distinct from old.usn) then
-    raise exception 'Only an administrator can change role, status, e-mail or USN'
+     or (old.srn is not null and new.srn is distinct from old.srn) then
+    raise exception 'Only an administrator can change role, status, e-mail or SRN'
       using errcode = '42501';
   end if;
   return new;

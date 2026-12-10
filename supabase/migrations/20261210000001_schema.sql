@@ -3,7 +3,7 @@
 -- =====================================================================
 -- Every table uses UUID primary keys and timestamps.
 -- Users live in Supabase's auth.users; public.profiles holds app data
--- (name, USN, role ...) and shares the same id.
+-- (name, SRN, role ...) and shares the same id.
 -- =====================================================================
 
 -- ---------- profiles -------------------------------------------------
@@ -11,7 +11,7 @@ create table public.profiles (
   id             uuid primary key references auth.users (id) on delete cascade,          -- unique id (UUID)
   full_name      text not null default '',                                               -- person's name
   email          text not null,                                                          -- login e-mail (copied from auth.users)
-  usn            text unique,                       -- University Seat Number (students only)
+  srn            text unique,                       -- Student Registration Number (students only)
   phone          text,                                                                   -- mobile number
   department     text,                                                                   -- e.g. Computer Science
   academic_year  int  check (academic_year between 1 and 5),                             -- year of study 1–5

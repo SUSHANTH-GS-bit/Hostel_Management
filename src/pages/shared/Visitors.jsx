@@ -69,7 +69,7 @@ export default function Visitors() {
 
   const columns = [
     { key: 'visitor_name', label: 'Visitor', sortable: true, render: (v) => <div><p className="font-medium text-stone-900">{v.visitor_name}</p><p className="text-xs text-stone-500">{v.relation} {v.phone && `· ${v.phone}`}</p></div> },
-    { key: 'student.full_name', label: 'Visiting', sortable: true, render: (v) => v.student ? `${v.student.full_name} (${v.student.usn})` : '—' },
+    { key: 'student.full_name', label: 'Visiting', sortable: true, render: (v) => v.student ? `${v.student.full_name} (${v.student.srn})` : '—' },
     { key: 'purpose', label: 'Purpose', render: (v) => <span className="text-stone-600">{v.purpose || '—'}</span> },
     { key: 'entry_time', label: 'In', sortable: true, render: (v) => formatDateTime(v.entry_time) },
     { key: 'exit_time', label: 'Out', render: (v) => v.exit_time ? formatDateTime(v.exit_time)
