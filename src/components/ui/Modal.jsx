@@ -1,6 +1,5 @@
 // Pop-up dialogs: a general Modal and a ready-made "Are you sure?" dialog.
 import { useEffect } from 'react'
-import { AnimatePresence, motion } from 'motion/react'        // animations
 import { X, AlertTriangle } from 'lucide-react'                // icons
 import Button from './Button'
 
@@ -11,38 +10,25 @@ export function Modal({ open, onClose, title, children, wide = false }) {
     return () => window.removeEventListener('keydown', onKey)
   }, [open, onClose])
 
+  if (!open) return null                                       // closed → draw nothing
+
   return (
-    <AnimatePresence>
-      {open && (
-        <motion.div
-          className="fixed inset-0 z-50 flex items-end justify-center bg-black/60 p-0 backdrop-blur-sm sm:items-center sm:p-4"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          onClick={onClose}                                    // click the dark backdrop to close
-        >
-          <motion.div
-            role="dialog"
-            aria-modal="true"
-            aria-label={title}
-            className={`glass max-h-[90vh] w-full overflow-y-auto rounded-t-2xl p-6 sm:rounded-2xl ${wide ? 'sm:max-w-2xl' : 'sm:max-w-md'}`}
-            initial={{ y: 30, scale: 0.97 }}                   // pop up from below
-            animate={{ y: 0, scale: 1 }}
-            exit={{ y: 30, scale: 0.97 }}
-            transition={{ duration: 0.25 }}
-            onClick={(e) => e.stopPropagation()}               // clicks inside don't close it
-          >
-            <div className="mb-4 flex items-center justify-between">
-              <h3 className="text-lg font-semibold">{title}</h3>
-              <button onClick={onClose} aria-label="Close" className="rounded-lg p-1 text-slate-400 hover:bg-white/5 hover:text-white">
-                <X size={18} />
-              </button>
-            </div>
-            {children}
-          </motion.div>
-        </motion.div>
-      )}
-    </AnimatePresence>
+    // Dark backdrop – clicking it closes the dialog
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4" onClick={onClose}>
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-label={title}
+        className={`panel max-h-[90vh] w-full overflow-y-auto rounded-2xl p-6 ${wide ? 'max-w-2xl' : 'max-w-md'}`}
+        onClick={(e) => e.stopPropagation()}                   // clicks inside don't close it
+      >
+        <div className="mb-4 flex items-center justify-between">
+          <h3 className="text-lg font-semibold">{title}</h3>
+          <button onClick={onClose} aria-label="Close" className="text-slate-400 hover:text-white"><X size={18} /></button>
+        </div>
+        {children}
+      </div>
+    </div>
   )
 }
 

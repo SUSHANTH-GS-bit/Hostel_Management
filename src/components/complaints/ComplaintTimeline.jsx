@@ -1,6 +1,5 @@
 // Complaint progress: Submitted → Reviewed → Assigned → In Progress → Resolved
 // plus the list of every status change with notes.
-import { motion } from 'motion/react'
 import { Check } from 'lucide-react'
 import { COMPLAINT_STATUSES } from '../../utils/constants'
 import { formatDateTime, titleCase } from '../../utils/format'
@@ -16,15 +15,12 @@ export default function ComplaintTimeline({ status, history }) {
           const done = i <= currentIndex                         // reached this step?
           return (
             <li key={step.value} className="flex flex-1 flex-col items-center text-center">
-              <motion.span
-                initial={{ scale: 0.6, opacity: 0 }}
-                animate={{ scale: 1, opacity: 1 }}
-                transition={{ delay: i * 0.08 }}
+              <span
                 className={`grid h-8 w-8 place-items-center rounded-full border text-xs font-bold
                   ${done ? 'border-brand-400 bg-brand-400 text-navy-950' : 'border-white/15 text-slate-500'}`}
               >
                 {done ? <Check size={16} /> : i + 1}
-              </motion.span>
+              </span>
               <span className={`mt-2 text-[11px] sm:text-xs ${done ? 'text-white' : 'text-slate-500'}`}>{step.label}</span>
             </li>
           )

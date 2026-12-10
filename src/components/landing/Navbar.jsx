@@ -16,7 +16,7 @@ export default function Navbar() {
   const [open, setOpen] = useState(false)                   // mobile menu open?
 
   return (
-    <header className="glass fixed inset-x-0 top-0 z-40 border-b border-white/5">
+    <header className="panel fixed inset-x-0 top-0 z-40 border-b border-white/5">
       <nav className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6">
         <Logo />
 
@@ -26,7 +26,7 @@ export default function Navbar() {
         </ul>
         <div className="hidden items-center gap-3 md:flex">
           <Link to="/login" className="text-sm font-medium text-slate-200 hover:text-white">Login</Link>
-          <Link to="/register" className="rounded-xl bg-gradient-to-r from-brand-400 to-cyan-400 px-4 py-2 text-sm font-semibold text-navy-950 hover:brightness-110">
+          <Link to="/register" className="rounded-xl bg-brand-400 px-4 py-2 text-sm font-semibold text-navy-950 hover:bg-brand-300">
             Get Started
           </Link>
         </div>

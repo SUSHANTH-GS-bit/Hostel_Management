@@ -26,7 +26,7 @@ export default function SimpleBarChart({ data, valueLabel, format = (v) => v, he
             />
             <Bar dataKey="value" name={valueLabel} fill={BAR_COLOR} radius={[4, 4, 0, 0]} maxBarSize={36}
               background={percent ? { fill: TRACK_COLOR, radius: [4, 4, 0, 0] } : false}
-              animationDuration={600} />
+              isAnimationActive={false} />
           </BarChart>
         </ResponsiveContainer>
       </div>

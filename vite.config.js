@@ -11,7 +11,6 @@ export default defineConfig({
         manualChunks(id) {
           if (id.includes('node_modules/recharts') || id.includes('node_modules/d3-')) return 'charts'
           if (id.includes('node_modules/@supabase')) return 'supabase'
-          if (id.includes('node_modules/motion') || id.includes('node_modules/framer-motion')) return 'motion'
         },
       },
     },

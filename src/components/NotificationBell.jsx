@@ -2,7 +2,6 @@
 // (Supabase Realtime) when a new notification arrives.
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { AnimatePresence, motion } from 'motion/react'
 import { Bell } from 'lucide-react'
 import { useAuth } from '../contexts/AuthContext'
 import { useToast } from '../contexts/ToastContext'
@@ -50,11 +49,8 @@ export default function NotificationBell() {
         )}
       </button>
 
-      <AnimatePresence>
-        {open && (
-          <motion.div initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }}
-            transition={{ duration: 0.2 }}
-            className="glass absolute right-0 mt-2 w-80 max-w-[calc(100vw-2rem)] overflow-hidden rounded-2xl">
+      {open && (
+          <div className="panel absolute right-0 mt-2 w-80 max-w-[calc(100vw-2rem)] overflow-hidden rounded-2xl">
             <div className="flex items-center justify-between border-b border-white/5 px-4 py-3">
               <p className="font-semibold text-white">Notifications</p>
               {unread > 0 && <button onClick={markAll} className="text-xs text-brand-300 hover:underline">Mark all read</button>}
@@ -72,9 +68,8 @@ export default function NotificationBell() {
             </div>
             <button onClick={() => { setOpen(false); navigate(`/${profile.role}/notifications`) }}
               className="block w-full py-2.5 text-center text-sm text-brand-300 hover:bg-white/5">View all</button>
-          </motion.div>
-        )}
-      </AnimatePresence>
+          </div>
+      )}
     </div>
   )
 }

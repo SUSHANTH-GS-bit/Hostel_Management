@@ -2,7 +2,7 @@
 
 A full-stack web app for campus hostels: students find and apply for rooms, raise complaints with photos and pay fees, wardens manage only their own hostels, and administrators run the whole campus.
 
-**Stack:** React 19 + Vite · JavaScript · Tailwind CSS 4 · Motion for React · React Router · Lucide icons · Recharts · **Supabase** (PostgreSQL, Auth, Storage, Realtime, Edge Functions).
+**Stack:** React 19 + Vite · JavaScript · Tailwind CSS 4 · React Router · Lucide icons · Recharts · **Supabase** (PostgreSQL, Auth, Storage, Realtime, Edge Functions).
 
 ---
 
@@ -100,7 +100,7 @@ supabase/
 tests/db.test.mjs        85 automated database tests (run: npm run test:db)
 ```
 
-Every source file has a comment on nearly every line explaining what it does.
+Every source file has a comment on nearly every line explaining what it does. The design is intentionally simple – a flat dark theme with no animation library – so the code stays easy to read.
 
 ### Roles and who can do what
 

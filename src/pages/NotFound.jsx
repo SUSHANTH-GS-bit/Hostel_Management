@@ -6,7 +6,7 @@ export default function NotFound() {
   return (
     <div className="flex min-h-screen flex-col items-center justify-center gap-4 p-6 text-center">
       <Logo />
-      <h1 className="text-5xl font-bold text-gradient">404</h1>
+      <h1 className="text-5xl font-bold text-brand-300">404</h1>
       <p className="text-slate-400">This page does not exist.</p>
       <Link to="/" className="text-brand-300 hover:underline">Back to home</Link>
     </div>

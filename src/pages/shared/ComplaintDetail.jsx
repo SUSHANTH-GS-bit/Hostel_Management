@@ -79,8 +79,8 @@ export default function ComplaintDetail() {
               <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
                 {c.images.map((img) => (
                   <button key={img.id} onClick={() => setPreview(data.urls[img.storage_path])}
-                    className="aspect-square overflow-hidden rounded-xl border border-white/10 hover:border-brand-400/50">
-                    <img src={data.urls[img.storage_path]} alt={img.file_name} loading="lazy" className="h-full w-full object-cover transition duration-300 hover:scale-105" />
+                    className="aspect-square overflow-hidden rounded-xl border border-white/10 hover:border-brand-400">
+                    <img src={data.urls[img.storage_path]} alt={img.file_name} loading="lazy" className="h-full w-full object-cover" />
                   </button>
                 ))}
               </div>

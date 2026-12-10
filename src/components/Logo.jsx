@@ -15,7 +15,7 @@ export default function Logo({ to = '/' }) {
         <path d="M14 30 32 16l18 14v18a2 2 0 0 1-2 2H16a2 2 0 0 1-2-2Z" fill="none" stroke="url(#logo-g)" strokeWidth="4" strokeLinejoin="round" />
         <path d="M26 50V38h12v12" fill="none" stroke="url(#logo-g)" strokeWidth="4" strokeLinejoin="round" />
       </svg>
-      <span className="font-display text-lg font-bold text-white">Hostel<span className="text-gradient">Hub</span></span>
+      <span className="font-display text-lg font-bold text-white">Hostel<span className="text-brand-300">Hub</span></span>
     </Link>
   )
 }

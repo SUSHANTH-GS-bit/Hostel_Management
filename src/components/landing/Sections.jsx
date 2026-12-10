@@ -1,16 +1,5 @@
 // Features, About and How It Works sections of the landing page.
-import { motion } from 'motion/react'
 import { BedDouble, Camera, Wallet, Bell, ShieldCheck, BarChart3, UserPlus, Search, ClipboardCheck, Home } from 'lucide-react'
-
-// Fade a block in when it scrolls into view.
-function Reveal({ children, delay = 0 }) {
-  return (
-    <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: '-60px' }} transition={{ duration: 0.4, delay }}>
-      {children}
-    </motion.div>
-  )
-}
 
 // Section title used by all three sections.
 function SectionTitle({ eyebrow, title, text }) {
@@ -37,14 +26,14 @@ export function Features() {
     <section id="features" className="mx-auto max-w-7xl px-4 py-20 sm:px-6">
       <SectionTitle eyebrow="Features" title="Everything a campus hostel needs" />
       <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-        {FEATURES.map((f, i) => (
-          <Reveal key={f.title} delay={i * 0.05}>
-            <div className="card h-full p-6 transition duration-300 hover:-translate-y-1 hover:border-brand-400/30">
+        {FEATURES.map((f) => (
+          <div key={f.title}>
+            <div className="card h-full p-6">
               <span className="inline-grid h-11 w-11 place-items-center rounded-xl bg-brand-400/10 text-brand-300"><f.icon size={22} /></span>
               <h3 className="mt-4 text-lg font-semibold">{f.title}</h3>
               <p className="mt-2 text-sm text-slate-400">{f.text}</p>
             </div>
-          </Reveal>
+          </div>
         ))}
       </div>
     </section>
@@ -54,7 +43,7 @@ export function Features() {
 export function About() {
   return (
     <section id="about" className="mx-auto max-w-7xl px-4 py-20 sm:px-6">
-      <Reveal>
+      <div>
         <div className="card grid gap-10 p-8 sm:p-12 lg:grid-cols-2">
           <div>
             <p className="text-sm font-semibold uppercase tracking-wider text-brand-300">About</p>
@@ -71,7 +60,7 @@ export function About() {
             </p>
           </div>
         </div>
-      </Reveal>
+      </div>
     </section>
   )
 }
@@ -89,14 +78,14 @@ export function HowItWorks() {
       <SectionTitle eyebrow="How it works" title="From sign-up to move-in in four steps" />
       <ol className="grid gap-5 md:grid-cols-4">
         {STEPS.map((s, i) => (
-          <Reveal key={s.title} delay={i * 0.08}>
+          <div key={s.title}>
             <li className="card relative h-full p-6">
               <span className="absolute right-5 top-5 font-display text-4xl font-extrabold text-white/5">0{i + 1}</span>
               <s.icon className="text-brand-300" size={26} />
               <h3 className="mt-4 font-semibold">{s.title}</h3>
               <p className="mt-2 text-sm text-slate-400">{s.text}</p>
             </li>
-          </Reveal>
+          </div>
         ))}
       </ol>
     </section>

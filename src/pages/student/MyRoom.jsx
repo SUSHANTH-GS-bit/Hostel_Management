@@ -68,7 +68,7 @@ export default function MyRoom() {
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {roommates.map((m) => (
                 <div key={m.email} className="flex items-center gap-3 rounded-xl bg-white/[0.03] p-4">
-                  <span className="grid h-11 w-11 place-items-center rounded-full bg-gradient-to-br from-brand-400 to-cyan-400 font-bold text-navy-950">{initials(m.full_name)}</span>
+                  <span className="grid h-11 w-11 place-items-center rounded-full bg-brand-400 font-bold text-navy-950">{initials(m.full_name)}</span>
                   <div>
                     <p className="font-medium text-white">{m.full_name}</p>
                     <p className="text-xs text-slate-400">{m.department} · Year {m.academic_year}</p>

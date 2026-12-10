@@ -1,5 +1,4 @@
 // One room in the Room Explorer: number, type, free beds, facilities.
-import { motion } from 'motion/react'
 import { BedDouble, Layers } from 'lucide-react'
 import { Badge } from '../ui/Feedback'
 import { titleCase } from '../../utils/format'
@@ -10,8 +9,7 @@ export default function RoomCard({ room, action }) {
   const status = room.status === 'maintenance' ? 'maintenance' : free === 0 ? 'full' : 'available'
 
   return (
-    <motion.div layout initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} whileHover={{ y: -3 }}
-      transition={{ duration: 0.25 }} className="card flex flex-col p-5">
+    <div className="card flex flex-col p-5">
       {/* Top row: number + status */}
       <div className="flex items-start justify-between">
         <div>
@@ -33,8 +31,7 @@ export default function RoomCard({ room, action }) {
           <span>Occupancy</span><span>{room.occupied}/{room.capacity}</span>
         </div>
         <div className="h-2 overflow-hidden rounded-full bg-white/5">
-          <motion.div className="h-full rounded-full bg-gradient-to-r from-brand-400 to-cyan-400"
-            initial={{ width: 0 }} animate={{ width: `${percent}%` }} transition={{ duration: 0.6 }} />
+          <div className="h-full rounded-full bg-brand-400" style={{ width: `${percent}%` }} />
         </div>
       </div>
 
@@ -44,6 +41,6 @@ export default function RoomCard({ room, action }) {
       </div>
 
       {action && <div className="mt-5 pt-1">{action}</div>}
-    </motion.div>
+    </div>
   )
 }
