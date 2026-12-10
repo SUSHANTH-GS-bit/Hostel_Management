@@ -1,5 +1,5 @@
 # HostelHub – Smart Hostel Management System
-HostelHub is a web-based Smart Hostel Management System designed to simplify and digitize hostel 
+HostelHub is a web-based Smart Hostel Management System designed to simplify and digitize hostel administration. It provides a centralized platform where students, wardens, and administrators can 
 
 ---
 
