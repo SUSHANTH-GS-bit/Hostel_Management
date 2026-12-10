@@ -1,12 +1,11 @@
 {
-  "name": "hostelhub",
+  "name": "hostelhub-frontend",
   "version": "1.0.0",
-  "description": "HostelHub – Smart Hostel Management System",
+  "description": "HostelHub \u2013 React frontend",
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "preview": "vite preview",
-    "test:db": "node tests/db.test.mjs"
+    "preview": "vite preview"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.120.0",
@@ -17,7 +16,6 @@
     "recharts": "^3.11.3"
   },
   "devDependencies": {
-    "@electric-sql/pglite": "^0.6.3",
     "@tailwindcss/vite": "^4.3.5",
     "@vitejs/plugin-react": "^6.3.1",
     "tailwindcss": "^4.3.5",
