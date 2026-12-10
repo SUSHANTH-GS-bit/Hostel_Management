@@ -36,43 +36,43 @@ export default function MyRoom() {
         {/* Room details */}
         <Card title="Room details" className="lg:col-span-2">
           <dl className="grid gap-4 sm:grid-cols-2">
-            <div className="flex items-center gap-3"><BedDouble className="text-brand-300" size={20} />
-              <div><dt className="text-xs text-slate-400">Type</dt><dd className="text-white">{titleCase(room.room_type)} · {room.capacity} beds</dd></div></div>
-            <div className="flex items-center gap-3"><Layers className="text-brand-300" size={20} />
-              <div><dt className="text-xs text-slate-400">Floor</dt><dd className="text-white">{room.floor === 0 ? 'Ground' : room.floor}</dd></div></div>
-            <div className="flex items-center gap-3"><CalendarDays className="text-brand-300" size={20} />
-              <div><dt className="text-xs text-slate-400">Allocated on</dt><dd className="text-white">{formatDate(start_date)}</dd></div></div>
-            <div className="flex items-center gap-3"><Users className="text-brand-300" size={20} />
-              <div><dt className="text-xs text-slate-400">Occupancy</dt><dd className="text-white">{room.occupied} of {room.capacity}</dd></div></div>
+            <div className="flex items-center gap-3"><BedDouble className="text-brand-700" size={20} />
+              <div><dt className="text-xs text-stone-600">Type</dt><dd className="text-stone-900">{titleCase(room.room_type)} · {room.capacity} beds</dd></div></div>
+            <div className="flex items-center gap-3"><Layers className="text-brand-700" size={20} />
+              <div><dt className="text-xs text-stone-600">Floor</dt><dd className="text-stone-900">{room.floor === 0 ? 'Ground' : room.floor}</dd></div></div>
+            <div className="flex items-center gap-3"><CalendarDays className="text-brand-700" size={20} />
+              <div><dt className="text-xs text-stone-600">Allocated on</dt><dd className="text-stone-900">{formatDate(start_date)}</dd></div></div>
+            <div className="flex items-center gap-3"><Users className="text-brand-700" size={20} />
+              <div><dt className="text-xs text-stone-600">Occupancy</dt><dd className="text-stone-900">{room.occupied} of {room.capacity}</dd></div></div>
           </dl>
-          <p className="mt-6 text-xs text-slate-400">Room facilities</p>
-          <div className="mt-2 flex flex-wrap gap-2">{room.facilities.map((f) => <span key={f} className="rounded-lg bg-white/5 px-2.5 py-1 text-sm text-slate-300">{f}</span>)}</div>
-          <p className="mt-5 text-xs text-slate-400">Hostel facilities</p>
-          <div className="mt-2 flex flex-wrap gap-2">{hostel.facilities.map((f) => <span key={f} className="rounded-lg bg-brand-400/10 px-2.5 py-1 text-sm text-brand-300">{f}</span>)}</div>
+          <p className="mt-6 text-xs text-stone-600">Room facilities</p>
+          <div className="mt-2 flex flex-wrap gap-2">{room.facilities.map((f) => <span key={f} className="rounded-lg bg-stone-100 px-2.5 py-1 text-sm text-stone-700">{f}</span>)}</div>
+          <p className="mt-5 text-xs text-stone-600">Hostel facilities</p>
+          <div className="mt-2 flex flex-wrap gap-2">{hostel.facilities.map((f) => <span key={f} className="rounded-lg bg-brand-50 px-2.5 py-1 text-sm text-brand-700">{f}</span>)}</div>
         </Card>
 
         {/* Wardens */}
         <Card title="Your warden">
-          {wardens.length === 0 ? <p className="text-sm text-slate-400">No warden assigned yet.</p> : wardens.map((w) => (
+          {wardens.length === 0 ? <p className="text-sm text-stone-600">No warden assigned yet.</p> : wardens.map((w) => (
             <div key={w.email} className="space-y-1.5 text-sm">
-              <p className="font-medium text-white">{w.full_name}</p>
-              <p className="flex items-center gap-2 text-slate-400"><Mail size={14} /> {w.email}</p>
-              {w.phone && <p className="flex items-center gap-2 text-slate-400"><Phone size={14} /> {w.phone}</p>}
+              <p className="font-medium text-stone-900">{w.full_name}</p>
+              <p className="flex items-center gap-2 text-stone-600"><Mail size={14} /> {w.email}</p>
+              {w.phone && <p className="flex items-center gap-2 text-stone-600"><Phone size={14} /> {w.phone}</p>}
             </div>
           ))}
         </Card>
 
         {/* Roommates */}
         <Card title={`Roommates (${roommates.length})`} className="lg:col-span-3">
-          {roommates.length === 0 ? <p className="text-sm text-slate-400">You don't have roommates yet.</p> : (
+          {roommates.length === 0 ? <p className="text-sm text-stone-600">You don't have roommates yet.</p> : (
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {roommates.map((m) => (
-                <div key={m.email} className="flex items-center gap-3 rounded-xl bg-white/[0.03] p-4">
-                  <span className="grid h-11 w-11 place-items-center rounded-full bg-brand-400 font-bold text-navy-950">{initials(m.full_name)}</span>
+                <div key={m.email} className="flex items-center gap-3 rounded-xl bg-stone-50 p-4">
+                  <span className="grid h-11 w-11 place-items-center rounded-full bg-brand-500 font-bold text-white">{initials(m.full_name)}</span>
                   <div>
-                    <p className="font-medium text-white">{m.full_name}</p>
-                    <p className="text-xs text-slate-400">{m.department} · Year {m.academic_year}</p>
-                    <p className="text-xs text-slate-500">{m.email}</p>
+                    <p className="font-medium text-stone-900">{m.full_name}</p>
+                    <p className="text-xs text-stone-600">{m.department} · Year {m.academic_year}</p>
+                    <p className="text-xs text-stone-500">{m.email}</p>
                   </div>
                 </div>
               ))}

@@ -21,7 +21,7 @@ export function PageHeader({ title, subtitle, children }) {
     <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
       <div>
         <h1 className="text-2xl font-bold sm:text-3xl">{title}</h1>
-        {subtitle && <p className="mt-1 text-sm text-slate-400">{subtitle}</p>}
+        {subtitle && <p className="mt-1 text-sm text-stone-600">{subtitle}</p>}
       </div>
       {children && <div className="flex flex-wrap gap-2">{children}</div>}
     </div>
@@ -29,15 +29,15 @@ export function PageHeader({ title, subtitle, children }) {
 }
 
 // Small statistic tile: icon + big number + label.
-export function StatCard({ icon: Icon, label, value, hint, format = (v) => v, color = 'text-brand-300' }) {
+export function StatCard({ icon: Icon, label, value, hint, format = (v) => v, color = 'text-brand-700' }) {
   return (
     <div className="card p-5">
       <div className="flex items-center justify-between">
-        <p className="text-sm text-slate-400">{label}</p>
+        <p className="text-sm text-stone-600">{label}</p>
         {Icon && <Icon size={18} className={color} />}
       </div>
-      <p className="mt-3 font-display text-3xl font-bold text-white">{format(Number(value) || 0)}</p>
-      {hint && <p className="mt-1 text-xs text-slate-500">{hint}</p>}
+      <p className="mt-3 font-display text-3xl font-bold text-stone-900">{format(Number(value) || 0)}</p>
+      {hint && <p className="mt-1 text-xs text-stone-500">{hint}</p>}
     </div>
   )
 }

@@ -95,9 +95,9 @@ export default function Reports() {
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {REPORTS.map((r) => (
           <Card key={r.id}>
-            <FileSpreadsheet className="text-brand-300" />
+            <FileSpreadsheet className="text-brand-700" />
             <h3 className="mt-3 font-semibold">{r.title}</h3>
-            <p className="mt-1 text-sm text-slate-400">{r.text}</p>
+            <p className="mt-1 text-sm text-stone-600">{r.text}</p>
             <Button className="mt-4" variant="secondary" size="sm" icon={Download} loading={busyId === r.id} onClick={() => download(r)}>Download CSV</Button>
           </Card>
         ))}

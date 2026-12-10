@@ -4,25 +4,25 @@ import { titleCase } from '../../utils/format'
 
 // Colour for each status word used in the app.
 const BADGE_COLORS = {
-  pending: 'bg-amber-400/10 text-amber-300 border-amber-400/20',
-  submitted: 'bg-amber-400/10 text-amber-300 border-amber-400/20',
-  reviewed: 'bg-sky-400/10 text-sky-300 border-sky-400/20',
-  assigned: 'bg-indigo-400/10 text-indigo-300 border-indigo-400/20',
-  in_progress: 'bg-cyan-400/10 text-cyan-300 border-cyan-400/20',
-  approved: 'bg-emerald-400/10 text-emerald-300 border-emerald-400/20',
-  resolved: 'bg-emerald-400/10 text-emerald-300 border-emerald-400/20',
-  paid: 'bg-emerald-400/10 text-emerald-300 border-emerald-400/20',
-  active: 'bg-emerald-400/10 text-emerald-300 border-emerald-400/20',
-  available: 'bg-emerald-400/10 text-emerald-300 border-emerald-400/20',
-  rejected: 'bg-rose-400/10 text-rose-300 border-rose-400/20',
-  overdue: 'bg-rose-400/10 text-rose-300 border-rose-400/20',
-  urgent: 'bg-rose-400/10 text-rose-300 border-rose-400/20',
-  high: 'bg-orange-400/10 text-orange-300 border-orange-400/20',
-  important: 'bg-orange-400/10 text-orange-300 border-orange-400/20',
-  maintenance: 'bg-orange-400/10 text-orange-300 border-orange-400/20',
-  full: 'bg-rose-400/10 text-rose-300 border-rose-400/20',
+  pending: 'bg-amber-50 text-amber-700 border-amber-200',
+  submitted: 'bg-amber-50 text-amber-700 border-amber-200',
+  reviewed: 'bg-sky-50 text-sky-700 border-sky-200',
+  assigned: 'bg-indigo-50 text-indigo-700 border-indigo-200',
+  in_progress: 'bg-cyan-50 text-cyan-700 border-cyan-200',
+  approved: 'bg-emerald-50 text-emerald-700 border-emerald-200',
+  resolved: 'bg-emerald-50 text-emerald-700 border-emerald-200',
+  paid: 'bg-emerald-50 text-emerald-700 border-emerald-200',
+  active: 'bg-emerald-50 text-emerald-700 border-emerald-200',
+  available: 'bg-emerald-50 text-emerald-700 border-emerald-200',
+  rejected: 'bg-rose-50 text-rose-700 border-rose-200',
+  overdue: 'bg-rose-50 text-rose-700 border-rose-200',
+  urgent: 'bg-rose-50 text-rose-700 border-rose-200',
+  high: 'bg-orange-50 text-orange-700 border-orange-200',
+  important: 'bg-orange-50 text-orange-700 border-orange-200',
+  maintenance: 'bg-orange-50 text-orange-700 border-orange-200',
+  full: 'bg-rose-50 text-rose-700 border-rose-200',
 }
-const DEFAULT_BADGE = 'bg-white/5 text-slate-300 border-white/10' // anything else (cancelled, low, …)
+const DEFAULT_BADGE = 'bg-stone-100 text-stone-700 border-stone-200' // anything else (cancelled, low, …)
 
 export function Badge({ status, children }) {                // <Badge status="pending" />
   return (
@@ -46,10 +46,10 @@ export function SkeletonRows({ rows = 5 }) {                  // placeholder for
 
 export function EmptyState({ icon: Icon = Inbox, title, message, action }) { // "nothing here yet"
   return (
-    <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-white/10 px-6 py-12 text-center">
-      <Icon className="mb-3 text-slate-500" size={36} />
-      <p className="font-medium text-white">{title}</p>
-      {message && <p className="mt-1 max-w-sm text-sm text-slate-400">{message}</p>}
+    <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-stone-200 px-6 py-12 text-center">
+      <Icon className="mb-3 text-stone-500" size={36} />
+      <p className="font-medium text-stone-900">{title}</p>
+      {message && <p className="mt-1 max-w-sm text-sm text-stone-600">{message}</p>}
       {action && <div className="mt-4">{action}</div>}
     </div>
   )
@@ -57,11 +57,11 @@ export function EmptyState({ icon: Icon = Inbox, title, message, action }) { // 
 
 export function ErrorState({ message, onRetry }) {           // shown when loading failed
   return (
-    <div className="flex flex-col items-center gap-3 rounded-2xl border border-rose-400/20 bg-rose-500/5 p-6 text-center">
-      <AlertCircle className="text-rose-300" />
-      <p className="text-sm text-rose-200">{message}</p>
+    <div className="flex flex-col items-center gap-3 rounded-2xl border border-rose-200 bg-rose-50 p-6 text-center">
+      <AlertCircle className="text-rose-700" />
+      <p className="text-sm text-rose-700">{message}</p>
       {onRetry && (
-        <button onClick={() => onRetry()} className="inline-flex items-center gap-1 text-sm text-brand-300 hover:underline">
+        <button onClick={() => onRetry()} className="inline-flex items-center gap-1 text-sm text-brand-700 hover:underline">
           <RotateCw size={14} /> Try again
         </button>
       )}

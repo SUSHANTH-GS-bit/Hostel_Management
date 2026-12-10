@@ -46,7 +46,7 @@ export default function ResetPassword() {
   if (!session) {                                              // link expired or opened directly
     return (
       <AuthLayout title="Link expired">
-        <p className="text-sm text-slate-400">This reset link is invalid or has expired. Please request a new one.</p>
+        <p className="text-sm text-stone-600">This reset link is invalid or has expired. Please request a new one.</p>
         <Button className="mt-6 w-full" onClick={() => navigate('/forgot-password')}>Request new link</Button>
       </AuthLayout>
     )

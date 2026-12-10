@@ -32,12 +32,12 @@ export default function ManageComplaints() {
   const columns = [
     { key: 'title', label: 'Complaint', sortable: true, render: (c) => (
       <div>
-        <p className="font-medium text-white">{c.title}
-          {c.images[0]?.count > 0 && <span className="ml-2 inline-flex items-center gap-1 text-xs text-brand-300"><ImageIcon size={12} />{c.images[0].count}</span>}
+        <p className="font-medium text-stone-900">{c.title}
+          {c.images[0]?.count > 0 && <span className="ml-2 inline-flex items-center gap-1 text-xs text-brand-700"><ImageIcon size={12} />{c.images[0].count}</span>}
         </p>
-        <p className="text-xs text-slate-500">{titleCase(c.category)}</p>
+        <p className="text-xs text-stone-500">{titleCase(c.category)}</p>
       </div>) },
-    { key: 'student.full_name', label: 'Student', sortable: true, render: (c) => <span>{c.student?.full_name}<br /><span className="text-xs text-slate-500">{c.student?.usn}</span></span> },
+    { key: 'student.full_name', label: 'Student', sortable: true, render: (c) => <span>{c.student?.full_name}<br /><span className="text-xs text-stone-500">{c.student?.usn}</span></span> },
     { key: 'room.room_number', label: 'Room', sortable: true, render: (c) => `${c.hostel.code} · ${c.room?.room_number || '—'}` },
     { key: 'priority', label: 'Priority', sortable: true, render: (c) => <Badge status={c.priority} /> },
     { key: 'status', label: 'Status', sortable: true, render: (c) => <Badge status={c.status} /> },

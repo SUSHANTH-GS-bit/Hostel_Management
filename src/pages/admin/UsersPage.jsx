@@ -45,8 +45,8 @@ export default function UsersPage() {
   }
 
   const columns = [
-    { key: 'full_name', label: 'Name', sortable: true, render: (u) => <div><p className="font-medium text-white">{u.full_name || '—'}</p><p className="text-xs text-slate-500">{u.email}</p></div> },
-    { key: 'usn', label: 'USN / Dept', sortable: true, render: (u) => u.usn ? <span>{u.usn}<br /><span className="text-xs text-slate-500">{u.department}</span></span> : '—' },
+    { key: 'full_name', label: 'Name', sortable: true, render: (u) => <div><p className="font-medium text-stone-900">{u.full_name || '—'}</p><p className="text-xs text-stone-500">{u.email}</p></div> },
+    { key: 'usn', label: 'USN / Dept', sortable: true, render: (u) => u.usn ? <span>{u.usn}<br /><span className="text-xs text-stone-500">{u.department}</span></span> : '—' },
     { key: 'role', label: 'Role', sortable: true, render: (u) => u.id === profile.id ? <Badge status="active">{u.role} (you)</Badge> : (
       <select className="input w-auto py-1.5" value={u.role} aria-label={`Role of ${u.full_name}`}
         onChange={(e) => setRoleChange({ user: u, role: e.target.value })}>
@@ -108,7 +108,7 @@ function StaffDialog({ open, onClose, onSave, busy }) {
         <Input label="Phone" name="phone" value={form.phone} onChange={change} />
         <Input label="Temporary password" name="password" type="text" value={form.password} onChange={change} error={errors.password} />
         <Select label="Role" name="role" value={form.role} onChange={change} options={ROLE_OPTIONS.slice(1)} />
-        <p className="text-xs text-slate-500">Share the password privately; they can change it from their profile.</p>
+        <p className="text-xs text-stone-500">Share the password privately; they can change it from their profile.</p>
         <div className="flex justify-end gap-2">
           <Button type="button" variant="secondary" onClick={onClose}>Cancel</Button>
           <Button type="submit" loading={busy}>Create account</Button>

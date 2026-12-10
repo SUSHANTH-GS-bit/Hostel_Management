@@ -14,7 +14,7 @@ export function Modal({ open, onClose, title, children, wide = false }) {
 
   return (
     // Dark backdrop – clicking it closes the dialog
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4" onClick={onClose}>
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-stone-900/40 p-4" onClick={onClose}>
       <div
         role="dialog"
         aria-modal="true"
@@ -24,7 +24,7 @@ export function Modal({ open, onClose, title, children, wide = false }) {
       >
         <div className="mb-4 flex items-center justify-between">
           <h3 className="text-lg font-semibold">{title}</h3>
-          <button onClick={onClose} aria-label="Close" className="text-slate-400 hover:text-white"><X size={18} /></button>
+          <button onClick={onClose} aria-label="Close" className="text-stone-600 hover:text-stone-900"><X size={18} /></button>
         </div>
         {children}
       </div>
@@ -37,8 +37,8 @@ export function ConfirmDialog({ open, onClose, onConfirm, title = 'Are you sure?
   return (
     <Modal open={open} onClose={onClose} title={title}>
       <div className="flex gap-3">
-        <AlertTriangle className={danger ? 'shrink-0 text-rose-300' : 'shrink-0 text-amber-300'} size={22} />
-        <p className="text-sm text-slate-300">{message}</p>
+        <AlertTriangle className={danger ? 'shrink-0 text-rose-700' : 'shrink-0 text-amber-700'} size={22} />
+        <p className="text-sm text-stone-700">{message}</p>
       </div>
       {children}
       <div className="mt-6 flex justify-end gap-2">

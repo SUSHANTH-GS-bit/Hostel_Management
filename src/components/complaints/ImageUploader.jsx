@@ -41,11 +41,11 @@ export default function ImageUploader({ files, onChange }) {
         onDragLeave={() => setDragging(false)}
         onDrop={(e) => { e.preventDefault(); setDragging(false); addFiles([...e.dataTransfer.files]) }}
         className={`flex w-full flex-col items-center justify-center gap-2 rounded-xl border-2 border-dashed p-6 text-sm transition
-          ${dragging ? 'border-brand-400 bg-brand-400/5' : 'border-white/10 hover:border-brand-400/50'}`}
+          ${dragging ? 'border-brand-500 bg-brand-50' : 'border-stone-200 hover:border-brand-500'}`}
       >
-        <ImagePlus className="text-brand-300" />
-        <span className="text-slate-300">Click or drag photos here</span>
-        <span className="text-xs text-slate-500">JPG, PNG or WebP · max 5 MB each</span>
+        <ImagePlus className="text-brand-700" />
+        <span className="text-stone-700">Click or drag photos here</span>
+        <span className="text-xs text-stone-500">JPG, PNG or WebP · max 5 MB each</span>
       </button>
       <input
         ref={inputRef}
@@ -57,19 +57,19 @@ export default function ImageUploader({ files, onChange }) {
       />
 
       {/* Rejected files */}
-      {errors.map((msg) => <p key={msg} className="mt-2 text-xs text-rose-300">{msg}</p>)}
+      {errors.map((msg) => <p key={msg} className="mt-2 text-xs text-rose-700">{msg}</p>)}
 
       {/* Previews */}
       {previews.length > 0 && (
         <div className="mt-3 grid grid-cols-3 gap-3 sm:grid-cols-5">
           {previews.map((p, i) => (
-            <div key={p.url} className="group relative aspect-square overflow-hidden rounded-xl border border-white/10">
+            <div key={p.url} className="group relative aspect-square overflow-hidden rounded-xl border border-stone-200">
               <img src={p.url} alt={p.file.name} className="h-full w-full object-cover" />
               <button type="button" onClick={() => removeFile(i)} aria-label={`Remove ${p.file.name}`}
-                className="absolute right-1 top-1 rounded-full bg-black/70 p-1 text-white hover:bg-rose-500">
+                className="absolute right-1 top-1 rounded-full bg-stone-900/40 p-1 text-stone-900 hover:bg-rose-500">
                 <X size={14} />
               </button>
-              <span className="absolute inset-x-0 bottom-0 bg-black/60 px-1 py-0.5 text-[10px] text-slate-200">{formatBytes(p.file.size)}</span>
+              <span className="absolute inset-x-0 bottom-0 bg-stone-900/40 px-1 py-0.5 text-[10px] text-stone-800">{formatBytes(p.file.size)}</span>
             </div>
           ))}
         </div>

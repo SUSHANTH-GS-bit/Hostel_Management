@@ -72,7 +72,7 @@ export default function RoomExplorer() {
       <PageHeader title="Explore rooms" subtitle="Find a room with free beds and apply." />
 
       {blockReason && (
-        <p className="mb-4 rounded-xl border border-amber-400/20 bg-amber-400/10 p-3 text-sm text-amber-200">{blockReason}.</p>
+        <p className="mb-4 rounded-xl border border-amber-200 bg-amber-50 p-3 text-sm text-amber-700">{blockReason}.</p>
       )}
 
       {/* Filters */}
@@ -84,8 +84,8 @@ export default function RoomExplorer() {
           placeholder="All floors" options={floors.map((f) => ({ value: String(f), label: f === 0 ? 'Ground floor' : `Floor ${f}` }))} />
         <Select aria-label="Room type" value={filters.type} onChange={(e) => setFilter('type', e.target.value)}
           placeholder="All room types" options={ROOM_TYPES} />
-        <label className="flex items-center gap-2 text-sm text-slate-300">
-          <input type="checkbox" checked={filters.onlyFree} onChange={(e) => setFilter('onlyFree', e.target.checked)} className="accent-teal-400" />
+        <label className="flex items-center gap-2 text-sm text-stone-700">
+          <input type="checkbox" checked={filters.onlyFree} onChange={(e) => setFilter('onlyFree', e.target.checked)} className="accent-orange-600" />
           Only rooms with free beds
         </label>
       </div>
@@ -115,7 +115,7 @@ export default function RoomExplorer() {
 
       {/* Apply dialog */}
       <Modal open={!!applyRoom} onClose={() => setApplyRoom(null)} title={`Apply for room ${applyRoom?.room_number}`}>
-        <p className="mb-4 text-sm text-slate-400">
+        <p className="mb-4 text-sm text-stone-600">
           {applyRoom?.hostel?.name} · {applyRoom?.capacity - applyRoom?.occupied} bed(s) free. You can have one pending application at a time.
         </p>
         <Textarea label="Note to the warden (optional)" value={note} onChange={(e) => setNote(e.target.value)} placeholder="e.g. I'd like to share with a classmate" />

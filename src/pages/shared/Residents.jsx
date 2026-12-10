@@ -67,8 +67,8 @@ export default function Residents() {
 
   const columns = [
     { key: 'student.full_name', label: 'Student', sortable: true, render: (a) => (
-      <div><p className="font-medium text-white">{a.student?.full_name}</p><p className="text-xs text-slate-500">{a.student?.usn}</p></div>) },
-    { key: 'student.department', label: 'Department', sortable: true, render: (a) => <span>{a.student?.department}<br /><span className="text-xs text-slate-500">Year {a.student?.academic_year}</span></span> },
+      <div><p className="font-medium text-stone-900">{a.student?.full_name}</p><p className="text-xs text-stone-500">{a.student?.usn}</p></div>) },
+    { key: 'student.department', label: 'Department', sortable: true, render: (a) => <span>{a.student?.department}<br /><span className="text-xs text-stone-500">Year {a.student?.academic_year}</span></span> },
     { key: 'student.phone', label: 'Contact', render: (a) => <span className="text-xs">{a.student?.phone}<br />{a.student?.email}</span> },
     { key: 'room.room_number', label: 'Room', sortable: true, render: (a) => `${a.hostel?.code} · ${a.room?.room_number}` },
     { key: 'start_date', label: 'Since', sortable: true, render: (a) => formatDate(a.start_date) },
@@ -137,7 +137,7 @@ function AllocateDialog({ open, hostels, onClose, onDone, toast }) {
           options={(data?.students || []).map((s) => ({ value: s.id, label: `${s.full_name} (${s.usn || s.email})` }))} />
         <Select label="Room with a free bed" value={roomId} onChange={(e) => setRoomId(e.target.value)} placeholder="Select room"
           options={(data?.rooms || []).map((r) => ({ value: r.id, label: `${r.hostel.code} · ${r.room_number} (${r.capacity - r.occupied} free)` }))} />
-        <p className="text-xs text-slate-500">Wardens only see students who applied to their hostels. Admins can allocate anyone.</p>
+        <p className="text-xs text-stone-500">Wardens only see students who applied to their hostels. Admins can allocate anyone.</p>
         <div className="flex justify-end gap-2">
           <Button variant="secondary" onClick={onClose}>Cancel</Button>
           <Button loading={busy} disabled={!studentId || !roomId} onClick={save}>Allocate</Button>

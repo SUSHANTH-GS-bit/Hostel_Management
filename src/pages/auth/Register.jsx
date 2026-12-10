@@ -75,8 +75,8 @@ export default function Register() {
           <Button type="submit" loading={busy} icon={UserPlus} className="w-full">Create account</Button>
         </div>
       </form>
-      <p className="mt-6 text-center text-sm text-slate-400">
-        Already registered? <Link to="/login" className="text-brand-300 hover:underline">Sign in</Link>
+      <p className="mt-6 text-center text-sm text-stone-600">
+        Already registered? <Link to="/login" className="text-brand-700 hover:underline">Sign in</Link>
       </p>
     </AuthLayout>
   )

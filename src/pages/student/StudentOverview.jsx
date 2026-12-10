@@ -47,9 +47,9 @@ export default function StudentOverview() {
       {/* Statistic tiles */}
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <div className="card p-5">
-          <div className="flex items-center justify-between"><p className="text-sm text-slate-400">My room</p><Home size={18} className="text-brand-300" /></div>
-          <p className="mt-3 font-display text-2xl font-bold text-white">{loading ? '…' : data.room ? data.room.room.room_number : 'Not allocated'}</p>
-          <p className="mt-1 text-xs text-slate-500">{data?.room ? data.room.hostel.name : 'Explore rooms to apply'}</p>
+          <div className="flex items-center justify-between"><p className="text-sm text-stone-600">My room</p><Home size={18} className="text-brand-700" /></div>
+          <p className="mt-3 font-display text-2xl font-bold text-stone-900">{loading ? '…' : data.room ? data.room.room.room_number : 'Not allocated'}</p>
+          <p className="mt-1 text-xs text-stone-500">{data?.room ? data.room.hostel.name : 'Explore rooms to apply'}</p>
         </div>
         <StatCard icon={Wallet} label="Fees due" value={dueAmount} format={formatCurrency} hint={`${pendingFees.length} unpaid`} />
         <StatCard icon={Wrench} label="Open complaints" value={openComplaints} hint={`${data?.complaints.length || 0} total`} />
@@ -58,33 +58,33 @@ export default function StudentOverview() {
 
       <div className="mt-6 grid gap-6 lg:grid-cols-2">
         {/* Application status */}
-        <Card title="Room application" action={<Link to="/student/applications" className="text-sm text-brand-300">View all</Link>}>
+        <Card title="Room application" action={<Link to="/student/applications" className="text-sm text-brand-700">View all</Link>}>
           {loading ? <SkeletonRows rows={2} /> : latestApp ? (
             <div className="space-y-2">
               <div className="flex items-center justify-between">
-                <p className="font-medium text-white">{latestApp.hostel.name} · Room {latestApp.room.room_number}</p>
+                <p className="font-medium text-stone-900">{latestApp.hostel.name} · Room {latestApp.room.room_number}</p>
                 <Badge status={latestApp.status} />
               </div>
-              <p className="text-sm text-slate-400">Applied {formatDate(latestApp.created_at)}</p>
-              {latestApp.decision_reason && <p className="text-sm text-slate-300">“{latestApp.decision_reason}”</p>}
+              <p className="text-sm text-stone-600">Applied {formatDate(latestApp.created_at)}</p>
+              {latestApp.decision_reason && <p className="text-sm text-stone-700">“{latestApp.decision_reason}”</p>}
             </div>
           ) : (
             <EmptyState title="No applications yet" message="Find a room you like and apply."
-              action={<Link to="/student/rooms" className="inline-flex items-center gap-1 text-brand-300">Explore rooms <ArrowRight size={14} /></Link>} />
+              action={<Link to="/student/rooms" className="inline-flex items-center gap-1 text-brand-700">Explore rooms <ArrowRight size={14} /></Link>} />
           )}
         </Card>
 
         {/* Upcoming dues */}
-        <Card title="Upcoming dues" action={<Link to="/student/fees" className="text-sm text-brand-300">Pay fees</Link>}>
+        <Card title="Upcoming dues" action={<Link to="/student/fees" className="text-sm text-brand-700">Pay fees</Link>}>
           {loading ? <SkeletonRows rows={2} /> : pendingFees.length === 0 ? (
-            <p className="text-sm text-slate-400">No pending dues. 🎉</p>
+            <p className="text-sm text-stone-600">No pending dues. 🎉</p>
           ) : (
-            <ul className="divide-y divide-white/5">
+            <ul className="divide-y divide-stone-200">
               {pendingFees.slice(0, 4).map((f) => (
                 <li key={f.id} className="flex items-center justify-between py-2.5 text-sm">
-                  <span className="text-slate-200">{f.title}</span>
-                  <span className="text-right"><span className="font-semibold text-white">{formatCurrency(f.amount)}</span><br />
-                    <span className="text-xs text-slate-500">due {formatDate(f.due_date)}</span></span>
+                  <span className="text-stone-800">{f.title}</span>
+                  <span className="text-right"><span className="font-semibold text-stone-900">{formatCurrency(f.amount)}</span><br />
+                    <span className="text-xs text-stone-500">due {formatDate(f.due_date)}</span></span>
                 </li>
               ))}
             </ul>
@@ -93,19 +93,19 @@ export default function StudentOverview() {
 
         {/* Latest announcements */}
         <Card title="Latest announcements" className="lg:col-span-2"
-          action={<Link to="/student/announcements" className="text-sm text-brand-300">All notices</Link>}>
+          action={<Link to="/student/announcements" className="text-sm text-brand-700">All notices</Link>}>
           {loading ? <SkeletonRows rows={3} /> : data.notices.length === 0 ? (
             <EmptyState icon={Megaphone} title="No announcements" />
           ) : (
             <ul className="space-y-3">
               {data.notices.slice(0, 3).map((a) => (
-                <li key={a.id} className="rounded-xl bg-white/[0.03] p-4">
+                <li key={a.id} className="rounded-xl bg-stone-50 p-4">
                   <div className="flex items-center justify-between gap-2">
-                    <p className="font-medium text-white">{a.title}</p>
+                    <p className="font-medium text-stone-900">{a.title}</p>
                     {a.priority !== 'normal' && <Badge status={a.priority} />}
                   </div>
-                  <p className="mt-1 line-clamp-2 text-sm text-slate-400">{a.body}</p>
-                  <p className="mt-2 text-xs text-slate-500">{a.hostel?.name || 'All hostels'} · {timeAgo(a.created_at)}</p>
+                  <p className="mt-1 line-clamp-2 text-sm text-stone-600">{a.body}</p>
+                  <p className="mt-2 text-xs text-stone-500">{a.hostel?.name || 'All hostels'} · {timeAgo(a.created_at)}</p>
                 </li>
               ))}
             </ul>

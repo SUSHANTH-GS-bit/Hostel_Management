@@ -68,9 +68,9 @@ export default function Visitors() {
   }
 
   const columns = [
-    { key: 'visitor_name', label: 'Visitor', sortable: true, render: (v) => <div><p className="font-medium text-white">{v.visitor_name}</p><p className="text-xs text-slate-500">{v.relation} {v.phone && `· ${v.phone}`}</p></div> },
+    { key: 'visitor_name', label: 'Visitor', sortable: true, render: (v) => <div><p className="font-medium text-stone-900">{v.visitor_name}</p><p className="text-xs text-stone-500">{v.relation} {v.phone && `· ${v.phone}`}</p></div> },
     { key: 'student.full_name', label: 'Visiting', sortable: true, render: (v) => v.student ? `${v.student.full_name} (${v.student.usn})` : '—' },
-    { key: 'purpose', label: 'Purpose', render: (v) => <span className="text-slate-400">{v.purpose || '—'}</span> },
+    { key: 'purpose', label: 'Purpose', render: (v) => <span className="text-stone-600">{v.purpose || '—'}</span> },
     { key: 'entry_time', label: 'In', sortable: true, render: (v) => formatDateTime(v.entry_time) },
     { key: 'exit_time', label: 'Out', render: (v) => v.exit_time ? formatDateTime(v.exit_time)
       : <Button size="sm" variant="secondary" icon={LogOut} onClick={() => markExit(v)}>Check out</Button> },
@@ -88,8 +88,8 @@ export default function Visitors() {
       <Card>
         <div className="mb-4 flex flex-wrap items-center gap-4">
           <div className="w-full max-w-sm"><SearchBox value={table.search} onChange={table.setSearch} placeholder="Visitor, student or phone…" /></div>
-          <label className="flex items-center gap-2 text-sm text-slate-300">
-            <input type="checkbox" checked={onlyInside} onChange={(e) => setOnlyInside(e.target.checked)} className="accent-teal-400" /> Only visitors inside now
+          <label className="flex items-center gap-2 text-sm text-stone-700">
+            <input type="checkbox" checked={onlyInside} onChange={(e) => setOnlyInside(e.target.checked)} className="accent-orange-600" /> Only visitors inside now
           </label>
         </div>
         {loading ? <SkeletonRows /> : <DataTable table={table} columns={columns} empty={<EmptyState icon={DoorOpen} title="No visitors logged" />} />}

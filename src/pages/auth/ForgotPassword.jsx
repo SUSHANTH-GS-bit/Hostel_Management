@@ -36,7 +36,7 @@ export default function ForgotPassword() {
   return (
     <AuthLayout title="Reset your password" subtitle="We'll e-mail you a link to choose a new password">
       {sent ? (
-        <p className="rounded-xl border border-emerald-400/20 bg-emerald-400/10 p-4 text-sm text-emerald-200">
+        <p className="rounded-xl border border-emerald-200 bg-emerald-50 p-4 text-sm text-emerald-700">
           If an account exists for {email}, a reset link is on its way. Check your inbox.
         </p>
       ) : (
@@ -45,7 +45,7 @@ export default function ForgotPassword() {
           <Button type="submit" loading={busy} icon={Send} className="w-full">Send reset link</Button>
         </form>
       )}
-      <p className="mt-6 text-center text-sm"><Link to="/login" className="text-brand-300 hover:underline">Back to sign in</Link></p>
+      <p className="mt-6 text-center text-sm"><Link to="/login" className="text-brand-700 hover:underline">Back to sign in</Link></p>
     </AuthLayout>
   )
 }

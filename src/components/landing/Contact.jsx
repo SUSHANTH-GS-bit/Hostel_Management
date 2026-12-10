@@ -44,13 +44,13 @@ export default function Contact() {
     <section id="contact" className="mx-auto max-w-7xl px-4 py-20 sm:px-6">
       <div className="grid gap-10 lg:grid-cols-2">
         <div>
-          <p className="text-sm font-semibold uppercase tracking-wider text-brand-300">Contact</p>
+          <p className="text-sm font-semibold uppercase tracking-wider text-brand-700">Contact</p>
           <h2 className="mt-2 text-3xl font-bold">Questions about the hostel?</h2>
-          <p className="mt-3 text-slate-400">Send a message to the hostel office. We usually reply within one working day.</p>
-          <ul className="mt-8 space-y-4 text-sm text-slate-300">
-            <li className="flex items-center gap-3"><Mail size={18} className="text-brand-300" /> hostel.office@college.edu</li>
-            <li className="flex items-center gap-3"><Phone size={18} className="text-brand-300" /> +91 80 2233 4455</li>
-            <li className="flex items-center gap-3"><MapPin size={18} className="text-brand-300" /> Hostel Office, Admin Block, Main Campus</li>
+          <p className="mt-3 text-stone-600">Send a message to the hostel office. We usually reply within one working day.</p>
+          <ul className="mt-8 space-y-4 text-sm text-stone-700">
+            <li className="flex items-center gap-3"><Mail size={18} className="text-brand-700" /> hostel.office@college.edu</li>
+            <li className="flex items-center gap-3"><Phone size={18} className="text-brand-700" /> +91 80 2233 4455</li>
+            <li className="flex items-center gap-3"><MapPin size={18} className="text-brand-700" /> Hostel Office, Admin Block, Main Campus</li>
           </ul>
         </div>
 

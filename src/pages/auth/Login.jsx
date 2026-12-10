@@ -47,7 +47,7 @@ export default function Login() {
   return (
     <AuthLayout title="Welcome back" subtitle="Sign in to your HostelHub account">
       {params.get('verified') && (
-        <p className="mb-4 rounded-xl border border-emerald-400/20 bg-emerald-400/10 p-3 text-sm text-emerald-200">
+        <p className="mb-4 rounded-xl border border-emerald-200 bg-emerald-50 p-3 text-sm text-emerald-700">
           E-mail verified. You can sign in now.
         </p>
       )}
@@ -55,14 +55,14 @@ export default function Login() {
         <Input label="E-mail" name="email" type="email" autoComplete="email" value={form.email} onChange={change} error={errors.email} />
         <Input label="Password" name="password" type="password" autoComplete="current-password" value={form.password} onChange={change} error={errors.password} />
         <div className="text-right">
-          <Link to="/forgot-password" className="text-sm text-brand-300 hover:underline">Forgot password?</Link>
+          <Link to="/forgot-password" className="text-sm text-brand-700 hover:underline">Forgot password?</Link>
         </div>
         <Button type="submit" loading={busy} icon={LogIn} className="w-full">Sign in</Button>
       </form>
-      <p className="mt-6 text-center text-sm text-slate-400">
-        New student? <Link to="/register" className="text-brand-300 hover:underline">Create an account</Link>
+      <p className="mt-6 text-center text-sm text-stone-600">
+        New student? <Link to="/register" className="text-brand-700 hover:underline">Create an account</Link>
       </p>
-      <p className="mt-2 text-center text-xs text-slate-500">Warden and admin accounts are created by the hostel administrator.</p>
+      <p className="mt-2 text-center text-xs text-stone-500">Warden and admin accounts are created by the hostel administrator.</p>
     </AuthLayout>
   )
 }

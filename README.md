@@ -100,7 +100,7 @@ supabase/
 tests/db.test.mjs        85 automated database tests (run: npm run test:db)
 ```
 
-Every source file has a comment on nearly every line explaining what it does. The design is intentionally simple – a flat dark theme with no animation library – so the code stays easy to read.
+Every source file has a comment on nearly every line explaining what it does. The design is intentionally simple – a warm cream theme with orange accents (Inter + Instrument Serif fonts) and no animation library – so the code stays easy to read.
 
 ### Roles and who can do what
 

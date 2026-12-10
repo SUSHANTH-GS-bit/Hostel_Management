@@ -6,8 +6,8 @@ export function Input({ label, error, id, ...props }) {
   return (
     <div>
       {label && <label htmlFor={inputId} className="label">{label}</label>}
-      <input id={inputId} className={`input ${error ? 'border-rose-400/60' : ''}`} {...props} />
-      {error && <p className="mt-1 text-xs text-rose-300">{error}</p>}
+      <input id={inputId} className={`input ${error ? 'border-rose-400' : ''}`} {...props} />
+      {error && <p className="mt-1 text-xs text-rose-700">{error}</p>}
     </div>
   )
 }
@@ -18,7 +18,7 @@ export function Select({ label, error, id, options = [], placeholder, ...props }
   return (
     <div>
       {label && <label htmlFor={selectId} className="label">{label}</label>}
-      <select id={selectId} className={`input ${error ? 'border-rose-400/60' : ''}`} {...props}>
+      <select id={selectId} className={`input ${error ? 'border-rose-400' : ''}`} {...props}>
         {placeholder !== undefined && <option value="">{placeholder}</option>}
         {options.map((o) => {
           const value = typeof o === 'string' ? o : o.value   // support plain strings
@@ -26,7 +26,7 @@ export function Select({ label, error, id, options = [], placeholder, ...props }
           return <option key={value} value={value}>{text}</option>
         })}
       </select>
-      {error && <p className="mt-1 text-xs text-rose-300">{error}</p>}
+      {error && <p className="mt-1 text-xs text-rose-700">{error}</p>}
     </div>
   )
 }
@@ -37,8 +37,8 @@ export function Textarea({ label, error, id, ...props }) {
   return (
     <div>
       {label && <label htmlFor={areaId} className="label">{label}</label>}
-      <textarea id={areaId} rows={4} className={`input resize-y ${error ? 'border-rose-400/60' : ''}`} {...props} />
-      {error && <p className="mt-1 text-xs text-rose-300">{error}</p>}
+      <textarea id={areaId} rows={4} className={`input resize-y ${error ? 'border-rose-400' : ''}`} {...props} />
+      {error && <p className="mt-1 text-xs text-rose-700">{error}</p>}
     </div>
   )
 }

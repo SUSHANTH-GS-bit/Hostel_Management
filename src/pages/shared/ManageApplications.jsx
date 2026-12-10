@@ -54,12 +54,12 @@ export default function ManageApplications() {
 
   const columns = [
     { key: 'student.full_name', label: 'Student', sortable: true, render: (a) => (
-      <div><p className="font-medium text-white">{a.student?.full_name}</p>
-        <p className="text-xs text-slate-500">{a.student?.usn} · {a.student?.department} · Yr {a.student?.academic_year}</p></div>) },
+      <div><p className="font-medium text-stone-900">{a.student?.full_name}</p>
+        <p className="text-xs text-stone-500">{a.student?.usn} · {a.student?.department} · Yr {a.student?.academic_year}</p></div>) },
     { key: 'room.room_number', label: 'Room', sortable: true, render: (a) => (
       <div><p>{a.hostel.code} · {a.room.room_number}</p>
-        <p className="text-xs text-slate-500">{titleCase(a.room.room_type)} · {a.room.occupied}/{a.room.capacity} filled</p></div>) },
-    { key: 'student_note', label: 'Note', render: (a) => <span className="line-clamp-2 max-w-[220px] text-slate-400">{a.student_note || '—'}</span> },
+        <p className="text-xs text-stone-500">{titleCase(a.room.room_type)} · {a.room.occupied}/{a.room.capacity} filled</p></div>) },
+    { key: 'student_note', label: 'Note', render: (a) => <span className="line-clamp-2 max-w-[220px] text-stone-600">{a.student_note || '—'}</span> },
     { key: 'created_at', label: 'Applied', sortable: true, render: (a) => formatDateTime(a.created_at) },
     { key: 'status', label: 'Status / action', render: (a) => a.status === 'pending' ? (
       <div className="flex gap-2">
@@ -67,7 +67,7 @@ export default function ManageApplications() {
         <Button size="sm" variant="danger" icon={X} onClick={() => openDecision(a, 'rejected')}>Reject</Button>
       </div>
     ) : (
-      <div><Badge status={a.status} />{a.decision_reason && <p className="mt-1 max-w-[200px] text-xs text-slate-500">{a.decision_reason}</p>}</div>
+      <div><Badge status={a.status} />{a.decision_reason && <p className="mt-1 max-w-[200px] text-xs text-stone-500">{a.decision_reason}</p>}</div>
     ) },
   ]
 
@@ -93,7 +93,7 @@ export default function ManageApplications() {
       <Modal open={!!decision} onClose={() => setDecision(null)} title={decision?.type === 'approved' ? 'Approve application' : 'Reject application'}>
         {decision && (
           <>
-            <p className="text-sm text-slate-300">
+            <p className="text-sm text-stone-700">
               {decision.app.student.full_name} ({decision.app.student.usn}) → room {decision.app.room.room_number}, {decision.app.hostel.name}.
             </p>
             <div className="mt-4">

@@ -86,17 +86,17 @@ export default function Announcements() {
                     <h3 className="text-lg font-semibold">{a.title}</h3>
                     {a.priority !== 'normal' && <Badge status={a.priority} />}
                   </div>
-                  <p className="mt-1 text-xs text-slate-500">
+                  <p className="mt-1 text-xs text-stone-500">
                     {a.hostel?.name || 'All hostels'} · {formatDateTime(a.created_at)}{a.author && ` · ${a.author.full_name}`}
                   </p>
                 </div>
                 {(isAdmin || a.created_by === profile.id) && (
-                  <button onClick={() => setDeleting(a)} aria-label="Delete announcement" className="rounded-lg p-2 text-slate-500 hover:bg-rose-500/10 hover:text-rose-300">
+                  <button onClick={() => setDeleting(a)} aria-label="Delete announcement" className="rounded-lg p-2 text-stone-500 hover:bg-rose-50 hover:text-rose-700">
                     <Trash2 size={16} />
                   </button>
                 )}
               </div>
-              <p className="mt-3 whitespace-pre-line text-slate-300">{a.body}</p>
+              <p className="mt-3 whitespace-pre-line text-stone-700">{a.body}</p>
             </Card>
           ))}
           <Pagination table={table} />

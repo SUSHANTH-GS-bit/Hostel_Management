@@ -71,15 +71,15 @@ export default function FeesAdmin() {
 
       <div className="mb-6 grid gap-4 sm:grid-cols-3">
         <StatCard icon={Wallet} label="Outstanding" value={sumOf(pendingAll)} format={formatCurrency} hint={`${pendingAll.length} unpaid dues`} />
-        <StatCard icon={Wallet} label="Overdue dues" value={pendingAll.filter(isOverdue).length} color="text-rose-300" />
-        <StatCard icon={Banknote} label="Collected" value={sumOf(data?.payments || [])} format={formatCurrency} color="text-emerald-300" hint={`${data?.payments.length || 0} payments`} />
+        <StatCard icon={Wallet} label="Overdue dues" value={pendingAll.filter(isOverdue).length} color="text-rose-700" />
+        <StatCard icon={Banknote} label="Collected" value={sumOf(data?.payments || [])} format={formatCurrency} color="text-emerald-700" hint={`${data?.payments.length || 0} payments`} />
       </div>
 
       {/* Tabs */}
-      <div className="mb-4 flex gap-1 rounded-xl bg-white/5 p-1 sm:w-fit" role="tablist">
+      <div className="mb-4 flex gap-1 rounded-xl bg-stone-100 p-1 sm:w-fit" role="tablist">
         {TABS.map((t) => (
           <button key={t} role="tab" aria-selected={tab === t} onClick={() => setTab(t)}
-            className={`flex-1 rounded-lg px-4 py-2 text-sm transition ${tab === t ? 'bg-brand-400/15 text-brand-300' : 'text-slate-400 hover:text-white'}`}>{t}</button>
+            className={`flex-1 rounded-lg px-4 py-2 text-sm transition ${tab === t ? 'bg-brand-100 text-brand-700' : 'text-stone-600 hover:text-stone-900'}`}>{t}</button>
         ))}
       </div>
 
@@ -91,8 +91,8 @@ export default function FeesAdmin() {
               options={[{ value: 'pending', label: 'Pending' }, { value: 'overdue', label: 'Overdue' }, { value: 'paid', label: 'Paid' }]} />
           </div>
           <DataTable table={feeTable} empty={<EmptyState icon={Wallet} title="No dues" />} columns={[
-            { key: 'student.full_name', label: 'Student', sortable: true, render: (f) => <span className="text-white">{f.student?.full_name}<br /><span className="text-xs text-slate-500">{f.student?.usn}</span></span> },
-            { key: 'title', label: 'Fee', sortable: true, render: (f) => <span>{f.title}<br /><span className="text-xs text-slate-500">{f.hostel?.code}</span></span> },
+            { key: 'student.full_name', label: 'Student', sortable: true, render: (f) => <span className="text-stone-900">{f.student?.full_name}<br /><span className="text-xs text-stone-500">{f.student?.usn}</span></span> },
+            { key: 'title', label: 'Fee', sortable: true, render: (f) => <span>{f.title}<br /><span className="text-xs text-stone-500">{f.hostel?.code}</span></span> },
             { key: 'amount', label: 'Amount', sortable: true, render: (f) => formatCurrency(f.amount) },
             { key: 'due_date', label: 'Due', sortable: true, render: (f) => formatDate(f.due_date) },
             { key: 'status', label: 'Status', render: (f) => <Badge status={isOverdue(f) ? 'overdue' : f.status} /> },
@@ -106,9 +106,9 @@ export default function FeesAdmin() {
             <Card key={s.id} title={s.title} action={
               <Button size="sm" variant="ghost" icon={RefreshCw} loading={busy}
                 onClick={() => run(() => reissueFeeStructure(s.id), (n) => (n ? `Issued to ${n} new resident(s)` : 'Everyone already has this fee'))}>Issue to new residents</Button>}>
-              <p className="text-2xl font-bold text-white">{formatCurrency(s.amount)}</p>
-              <p className="mt-1 text-sm text-slate-400">{s.hostel?.name || 'All hostels'} · due {formatDate(s.due_date)}</p>
-              {s.description && <p className="mt-2 text-sm text-slate-300">{s.description}</p>}
+              <p className="text-2xl font-bold text-stone-900">{formatCurrency(s.amount)}</p>
+              <p className="mt-1 text-sm text-stone-600">{s.hostel?.name || 'All hostels'} · due {formatDate(s.due_date)}</p>
+              {s.description && <p className="mt-2 text-sm text-stone-700">{s.description}</p>}
             </Card>
           ))}
         </div>
@@ -143,7 +143,7 @@ export default function FeesAdmin() {
             <Input label="Due date" type="date" value={form.dueDate} onChange={(e) => setForm({ ...form, dueDate: e.target.value })} />
           </div>
           <Textarea label="Description" value={form.description} onChange={(e) => setForm({ ...form, description: e.target.value })} />
-          <p className="text-xs text-slate-500">Saving issues this due to every current resident of the selected hostel(s) and notifies them.</p>
+          <p className="text-xs text-stone-500">Saving issues this due to every current resident of the selected hostel(s) and notifies them.</p>
           <div className="flex justify-end gap-2">
             <Button variant="secondary" onClick={() => setNewOpen(false)}>Cancel</Button>
             <Button loading={busy} onClick={saveStructure}>Save & issue</Button>
@@ -153,7 +153,7 @@ export default function FeesAdmin() {
 
       {/* Record a cash / bank payment */}
       <Modal open={!!offline} onClose={() => setOffline(null)} title="Record office payment">
-        <p className="text-sm text-slate-300">{offline?.student?.full_name} · {offline?.title} · {formatCurrency(offline?.amount)}</p>
+        <p className="text-sm text-stone-700">{offline?.student?.full_name} · {offline?.title} · {formatCurrency(offline?.amount)}</p>
         <div className="mt-4 space-y-4">
           <Select label="Method" value={offlineForm.method} onChange={(e) => setOfflineForm({ ...offlineForm, method: e.target.value })}
             options={[{ value: 'cash', label: 'Cash' }, { value: 'bank_transfer', label: 'Bank transfer' }]} />

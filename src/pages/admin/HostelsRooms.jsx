@@ -79,7 +79,7 @@ export default function HostelsRooms() {
   }
 
   const columns = [
-    { key: 'room_number', label: 'Room', sortable: true, render: (r) => <span className="font-medium text-white">{r.room_number}</span> },
+    { key: 'room_number', label: 'Room', sortable: true, render: (r) => <span className="font-medium text-stone-900">{r.room_number}</span> },
     { key: 'floor', label: 'Floor', sortable: true },
     { key: 'room_type', label: 'Type', sortable: true, render: (r) => titleCase(r.room_type) },
     { key: 'occupied', label: 'Occupancy', sortable: true, render: (r) => `${r.occupied} / ${r.capacity}` },
@@ -110,21 +110,21 @@ export default function HostelsRooms() {
             return (
               <div key={h.id} onClick={() => setSelected(h.id)} role="button" tabIndex={0}
                 onKeyDown={(e) => e.key === 'Enter' && setSelected(h.id)}
-                className={`card cursor-pointer p-5 transition ${active ? 'border-brand-400/50 ring-1 ring-brand-400/30' : 'hover:border-white/15'}`}>
+                className={`card cursor-pointer p-5 transition ${active ? 'border-brand-500 ring-1 ring-brand-200' : 'hover:border-stone-300'}`}>
                 <div className="flex items-start justify-between">
                   <div>
-                    <p className="font-semibold text-white">{h.name}</p>
-                    <p className="text-xs text-slate-400">{h.code} · {titleCase(h.hostel_type)} · {h.total_floors} floors</p>
+                    <p className="font-semibold text-stone-900">{h.name}</p>
+                    <p className="text-xs text-stone-600">{h.code} · {titleCase(h.hostel_type)} · {h.total_floors} floors</p>
                   </div>
                   <div className="flex gap-1">
                     <button aria-label="Edit hostel" onClick={(e) => { e.stopPropagation(); setHostelForm({ ...h, total_floors: String(h.total_floors), facilities: h.facilities.join(', ') }) }}
-                      className="rounded-lg p-1.5 text-slate-400 hover:bg-white/5 hover:text-white"><Pencil size={15} /></button>
+                      className="rounded-lg p-1.5 text-stone-600 hover:bg-stone-100 hover:text-stone-900"><Pencil size={15} /></button>
                     <button aria-label="Delete hostel" onClick={(e) => { e.stopPropagation(); setConfirm({ type: 'hostel', item: h }) }}
-                      className="rounded-lg p-1.5 text-slate-400 hover:bg-rose-500/10 hover:text-rose-300"><Trash2 size={15} /></button>
+                      className="rounded-lg p-1.5 text-stone-600 hover:bg-rose-50 hover:text-rose-700"><Trash2 size={15} /></button>
                   </div>
                 </div>
-                <p className="mt-4 text-sm text-slate-300">{s?.rooms || 0} rooms · {s?.occupied || 0}/{s?.beds || 0} beds filled</p>
-                <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-white/5">
+                <p className="mt-4 text-sm text-stone-700">{s?.rooms || 0} rooms · {s?.occupied || 0}/{s?.beds || 0} beds filled</p>
+                <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-stone-100">
                   <div className="h-full rounded-full bg-brand-500" style={{ width: `${s?.beds ? (s.occupied / s.beds) * 100 : 0}%` }} />
                 </div>
               </div>

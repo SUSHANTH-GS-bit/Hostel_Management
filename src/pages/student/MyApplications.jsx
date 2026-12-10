@@ -53,11 +53,11 @@ export default function MyApplications() {
             <Card key={a.id}>
               <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
                 <div>
-                  <p className="font-semibold text-white">{a.hostel.name} · Room {a.room.room_number}</p>
-                  <p className="text-sm text-slate-400">{titleCase(a.room.room_type)} · Floor {a.room.floor} · applied {formatDateTime(a.created_at)}</p>
-                  {a.student_note && <p className="mt-2 text-sm text-slate-300">Your note: {a.student_note}</p>}
-                  {a.decision_reason && <p className="mt-1 text-sm text-slate-300">Warden: “{a.decision_reason}”</p>}
-                  {a.reviewed_at && <p className="mt-1 text-xs text-slate-500">Reviewed {formatDateTime(a.reviewed_at)}</p>}
+                  <p className="font-semibold text-stone-900">{a.hostel.name} · Room {a.room.room_number}</p>
+                  <p className="text-sm text-stone-600">{titleCase(a.room.room_type)} · Floor {a.room.floor} · applied {formatDateTime(a.created_at)}</p>
+                  {a.student_note && <p className="mt-2 text-sm text-stone-700">Your note: {a.student_note}</p>}
+                  {a.decision_reason && <p className="mt-1 text-sm text-stone-700">Warden: “{a.decision_reason}”</p>}
+                  {a.reviewed_at && <p className="mt-1 text-xs text-stone-500">Reviewed {formatDateTime(a.reviewed_at)}</p>}
                 </div>
                 <div className="flex items-center gap-2">
                   <Badge status={a.status} />

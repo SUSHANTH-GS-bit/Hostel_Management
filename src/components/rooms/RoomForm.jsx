@@ -72,7 +72,7 @@ export default function RoomForm({ open, room, hostels, defaultHostelId = '', on
         </div>
         <Select label="Status" name="status" value={form.status} onChange={change}
           options={[{ value: 'available', label: 'Available' }, { value: 'maintenance', label: 'Under maintenance' }]} />
-        {room && <p className="self-end text-xs text-slate-500">{room.occupied} student(s) live here – capacity can't go lower.</p>}
+        {room && <p className="self-end text-xs text-stone-500">{room.occupied} student(s) live here – capacity can't go lower.</p>}
         <div className="flex justify-end gap-2 sm:col-span-2">
           <Button type="button" variant="secondary" onClick={onClose}>Cancel</Button>
           <Button type="submit" loading={busy}>{room ? 'Save changes' : 'Add room'}</Button>

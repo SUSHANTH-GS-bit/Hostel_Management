@@ -28,13 +28,13 @@ export default function CheckEmail() {
   return (
     <AuthLayout title="Verify your e-mail">
       <div className="flex flex-col items-center text-center">
-        <MailCheck size={48} className="text-brand-300" />
-        <p className="mt-4 text-slate-300">
-          We sent a verification link to <span className="font-semibold text-white">{state?.email || 'your e-mail'}</span>.
+        <MailCheck size={48} className="text-brand-700" />
+        <p className="mt-4 text-stone-700">
+          We sent a verification link to <span className="font-semibold text-stone-900">{state?.email || 'your e-mail'}</span>.
           Click it, then sign in.
         </p>
         {state?.email && <Button variant="secondary" className="mt-6" loading={busy} onClick={resend}>Resend e-mail</Button>}
-        <Link to="/login" className="mt-4 text-sm text-brand-300 hover:underline">Go to sign in</Link>
+        <Link to="/login" className="mt-4 text-sm text-brand-700 hover:underline">Go to sign in</Link>
       </div>
     </AuthLayout>
   )

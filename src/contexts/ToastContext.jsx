@@ -6,9 +6,9 @@ import { X } from 'lucide-react'
 const ToastContext = createContext(null)                           // shared toast functions
 
 const COLORS = {                                                   // border/text colour per type
-  success: 'border-emerald-400/40 text-emerald-300',
-  error: 'border-rose-400/40 text-rose-300',
-  info: 'border-cyan-400/40 text-cyan-300',
+  success: 'border-emerald-200 text-emerald-700',
+  error: 'border-rose-200 text-rose-700',
+  info: 'border-cyan-200 text-cyan-700',
 }
 
 export function ToastProvider({ children }) {
@@ -36,7 +36,7 @@ export function ToastProvider({ children }) {
         {toasts.map((t) => (
           <div key={t.id} role="status" className={`panel flex items-start gap-3 rounded-xl p-3 text-sm ${COLORS[t.type]}`}>
             <p className="flex-1">{t.message}</p>
-            <button onClick={() => remove(t.id)} aria-label="Close" className="text-slate-400 hover:text-white"><X size={16} /></button>
+            <button onClick={() => remove(t.id)} aria-label="Close" className="text-stone-600 hover:text-stone-900"><X size={16} /></button>
           </div>
         ))}
       </div>

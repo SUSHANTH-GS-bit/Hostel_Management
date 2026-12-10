@@ -45,8 +45,8 @@ export default function WardenOverview() {
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <StatCard icon={BedDouble} label="Occupancy" value={beds ? Math.round((occupied / beds) * 100) : 0} format={(v) => `${v}%`} hint={`${occupied} of ${beds} beds filled`} />
         <StatCard icon={Users} label="Residents" value={occupied} />
-        <StatCard icon={ClipboardCheck} label="Pending applications" value={sum('pending_applications')} color="text-amber-300" />
-        <StatCard icon={Wrench} label="Open complaints" value={sum('open_complaints')} color="text-orange-300" />
+        <StatCard icon={ClipboardCheck} label="Pending applications" value={sum('pending_applications')} color="text-amber-700" />
+        <StatCard icon={Wrench} label="Open complaints" value={sum('open_complaints')} color="text-orange-700" />
       </div>
 
       <div className="mt-6 grid gap-6 lg:grid-cols-2">
@@ -61,20 +61,20 @@ export default function WardenOverview() {
           )}
         </Card>
 
-        <Card title="Waiting for you" action={<Link to="/warden/applications" className="text-sm text-brand-300">Review</Link>}>
+        <Card title="Waiting for you" action={<Link to="/warden/applications" className="text-sm text-brand-700">Review</Link>}>
           {loading ? <SkeletonRows rows={4} /> : data.pending.length === 0 && openComplaints.length === 0 ? (
-            <p className="text-sm text-slate-400">All caught up. 🎉</p>
+            <p className="text-sm text-stone-600">All caught up. 🎉</p>
           ) : (
-            <ul className="divide-y divide-white/5 text-sm">
+            <ul className="divide-y divide-stone-200 text-sm">
               {data.pending.slice(0, 4).map((a) => (
                 <li key={a.id} className="flex items-center justify-between py-2.5">
-                  <Link to="/warden/applications" className="text-white hover:text-brand-300">{a.student?.full_name} → {a.room.room_number}</Link>
-                  <span className="text-xs text-slate-500">{timeAgo(a.created_at)}</span>
+                  <Link to="/warden/applications" className="text-stone-900 hover:text-brand-700">{a.student?.full_name} → {a.room.room_number}</Link>
+                  <span className="text-xs text-stone-500">{timeAgo(a.created_at)}</span>
                 </li>
               ))}
               {openComplaints.slice(0, 4).map((c) => (
                 <li key={c.id} className="flex items-center justify-between py-2.5">
-                  <Link to={`/warden/complaints/${c.id}`} className="text-white hover:text-brand-300">{c.title} · {c.room?.room_number}</Link>
+                  <Link to={`/warden/complaints/${c.id}`} className="text-stone-900 hover:text-brand-700">{c.title} · {c.room?.room_number}</Link>
                   <Badge status={c.status} />
                 </li>
               ))}

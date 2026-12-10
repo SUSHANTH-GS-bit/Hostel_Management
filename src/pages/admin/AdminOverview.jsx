@@ -52,8 +52,8 @@ export default function AdminOverview() {
         <StatCard icon={Building2} label="Hostels" value={data?.stats.length || 0} />
         <StatCard icon={BedDouble} label="Total beds" value={beds} hint={`${sum('rooms')} rooms`} />
         <StatCard icon={Users} label="Occupancy" value={beds ? Math.round((occupied / beds) * 100) : 0} format={(v) => `${v}%`} hint={`${occupied} residents`} />
-        <StatCard icon={ClipboardCheck} label="Pending applications" value={sum('pending_applications')} color="text-amber-300" />
-        <StatCard icon={Wrench} label="Open complaints" value={sum('open_complaints')} color="text-orange-300" />
+        <StatCard icon={ClipboardCheck} label="Pending applications" value={sum('pending_applications')} color="text-amber-700" />
+        <StatCard icon={Wrench} label="Open complaints" value={sum('open_complaints')} color="text-orange-700" />
         <StatCard icon={Wallet} label="Dues outstanding" value={sum('fees_pending')} format={formatCurrency} hint={`${formatCurrency(sum('fees_collected'))} collected`} />
       </div>
 

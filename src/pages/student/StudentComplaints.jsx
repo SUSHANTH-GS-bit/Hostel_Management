@@ -28,8 +28,8 @@ export default function StudentComplaints() {
 
   const columns = [
     { key: 'title', label: 'Complaint', sortable: true, render: (c) => (
-      <span className="font-medium text-white">{c.title}
-        {c.images[0]?.count > 0 && <span className="ml-2 inline-flex items-center gap-1 text-xs text-slate-400"><ImageIcon size={12} />{c.images[0].count}</span>}
+      <span className="font-medium text-stone-900">{c.title}
+        {c.images[0]?.count > 0 && <span className="ml-2 inline-flex items-center gap-1 text-xs text-stone-600"><ImageIcon size={12} />{c.images[0].count}</span>}
       </span>) },
     { key: 'category', label: 'Category', render: (c) => titleCase(c.category) },
     { key: 'priority', label: 'Priority', sortable: true, render: (c) => <Badge status={c.priority} /> },

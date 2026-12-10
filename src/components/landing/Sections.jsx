@@ -5,9 +5,9 @@ import { BedDouble, Camera, Wallet, Bell, ShieldCheck, BarChart3, UserPlus, Sear
 function SectionTitle({ eyebrow, title, text }) {
   return (
     <div className="mx-auto mb-12 max-w-2xl text-center">
-      <p className="text-sm font-semibold uppercase tracking-wider text-brand-300">{eyebrow}</p>
+      <p className="text-sm font-semibold uppercase tracking-wider text-brand-700">{eyebrow}</p>
       <h2 className="mt-2 text-3xl font-bold sm:text-4xl">{title}</h2>
-      {text && <p className="mt-3 text-slate-400">{text}</p>}
+      {text && <p className="mt-3 text-stone-600">{text}</p>}
     </div>
   )
 }
@@ -29,9 +29,9 @@ export function Features() {
         {FEATURES.map((f) => (
           <div key={f.title}>
             <div className="card h-full p-6">
-              <span className="inline-grid h-11 w-11 place-items-center rounded-xl bg-brand-400/10 text-brand-300"><f.icon size={22} /></span>
+              <span className="inline-grid h-11 w-11 place-items-center rounded-xl bg-brand-50 text-brand-700"><f.icon size={22} /></span>
               <h3 className="mt-4 text-lg font-semibold">{f.title}</h3>
-              <p className="mt-2 text-sm text-slate-400">{f.text}</p>
+              <p className="mt-2 text-sm text-stone-600">{f.text}</p>
             </div>
           </div>
         ))}
@@ -46,10 +46,10 @@ export function About() {
       <div>
         <div className="card grid gap-10 p-8 sm:p-12 lg:grid-cols-2">
           <div>
-            <p className="text-sm font-semibold uppercase tracking-wider text-brand-300">About</p>
+            <p className="text-sm font-semibold uppercase tracking-wider text-brand-700">About</p>
             <h2 className="mt-2 text-3xl font-bold">Built for students, wardens and the hostel office</h2>
           </div>
-          <div className="space-y-4 text-slate-400">
+          <div className="space-y-4 text-stone-600">
             <p>
               HostelHub replaces paper registers and scattered WhatsApp messages with one simple web app. Students apply for
               rooms and raise complaints, wardens manage their own hostels, and administrators see the whole campus.
@@ -80,10 +80,10 @@ export function HowItWorks() {
         {STEPS.map((s, i) => (
           <div key={s.title}>
             <li className="card relative h-full p-6">
-              <span className="absolute right-5 top-5 font-display text-4xl font-extrabold text-white/5">0{i + 1}</span>
-              <s.icon className="text-brand-300" size={26} />
+              <span className="absolute right-5 top-5 font-display text-4xl font-extrabold text-stone-900/5">0{i + 1}</span>
+              <s.icon className="text-brand-700" size={26} />
               <h3 className="mt-4 font-semibold">{s.title}</h3>
-              <p className="mt-2 text-sm text-slate-400">{s.text}</p>
+              <p className="mt-2 text-sm text-stone-600">{s.text}</p>
             </li>
           </div>
         ))}

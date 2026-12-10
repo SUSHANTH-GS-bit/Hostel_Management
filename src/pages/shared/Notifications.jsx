@@ -50,17 +50,17 @@ export default function Notifications() {
       <Card>
         {loading ? <SkeletonRows /> : table.total === 0 ? <EmptyState icon={Bell} title="No notifications" message="Updates about your rooms, complaints and fees will appear here." /> : (
           <>
-            <ul className="divide-y divide-white/5">
+            <ul className="divide-y divide-stone-200">
               {table.pageRows.map((n) => (
                 <li key={n.id} className="flex items-start gap-3 py-3">
-                  <span className={`mt-2 h-2 w-2 shrink-0 rounded-full ${n.is_read ? 'bg-transparent' : 'bg-brand-400'}`} />
+                  <span className={`mt-2 h-2 w-2 shrink-0 rounded-full ${n.is_read ? 'bg-transparent' : 'bg-brand-500'}`} />
                   <button onClick={() => open(n)} className="flex-1 text-left">
-                    <p className={`text-sm font-medium ${n.is_read ? 'text-slate-400' : 'text-white'}`}>{n.title}</p>
-                    <p className="text-sm text-slate-400">{n.message}</p>
-                    <p className="mt-0.5 text-xs text-slate-500">{timeAgo(n.created_at)}</p>
+                    <p className={`text-sm font-medium ${n.is_read ? 'text-stone-600' : 'text-stone-900'}`}>{n.title}</p>
+                    <p className="text-sm text-stone-600">{n.message}</p>
+                    <p className="mt-0.5 text-xs text-stone-500">{timeAgo(n.created_at)}</p>
                   </button>
                   <button onClick={() => run(() => deleteNotification(n.id))} aria-label="Delete notification"
-                    className="rounded-lg p-2 text-slate-500 hover:bg-rose-500/10 hover:text-rose-300"><Trash2 size={15} /></button>
+                    className="rounded-lg p-2 text-stone-500 hover:bg-rose-50 hover:text-rose-700"><Trash2 size={15} /></button>
                 </li>
               ))}
             </ul>

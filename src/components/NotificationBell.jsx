@@ -40,10 +40,10 @@ export default function NotificationBell() {
   return (
     <div className="relative">
       <button onClick={() => setOpen(!open)} aria-label={`Notifications (${unread} unread)`}
-        className="relative rounded-xl p-2 text-slate-300 hover:bg-white/5 hover:text-white">
+        className="relative rounded-xl p-2 text-stone-700 hover:bg-stone-100 hover:text-stone-900">
         <Bell size={20} />
         {unread > 0 && (
-          <span className="absolute -right-0.5 -top-0.5 grid h-5 min-w-5 place-items-center rounded-full bg-brand-400 px-1 text-[10px] font-bold text-navy-950">
+          <span className="absolute -right-0.5 -top-0.5 grid h-5 min-w-5 place-items-center rounded-full bg-brand-500 px-1 text-[10px] font-bold text-white">
             {unread}
           </span>
         )}
@@ -51,23 +51,23 @@ export default function NotificationBell() {
 
       {open && (
           <div className="panel absolute right-0 mt-2 w-80 max-w-[calc(100vw-2rem)] overflow-hidden rounded-2xl">
-            <div className="flex items-center justify-between border-b border-white/5 px-4 py-3">
-              <p className="font-semibold text-white">Notifications</p>
-              {unread > 0 && <button onClick={markAll} className="text-xs text-brand-300 hover:underline">Mark all read</button>}
+            <div className="flex items-center justify-between border-b border-stone-200 px-4 py-3">
+              <p className="font-semibold text-stone-900">Notifications</p>
+              {unread > 0 && <button onClick={markAll} className="text-xs text-brand-700 hover:underline">Mark all read</button>}
             </div>
             <div className="max-h-80 overflow-y-auto">
-              {items.length === 0 && <p className="p-6 text-center text-sm text-slate-400">You're all caught up.</p>}
+              {items.length === 0 && <p className="p-6 text-center text-sm text-stone-600">You're all caught up.</p>}
               {items.map((n) => (
                 <button key={n.id} onClick={() => openItem(n)}
-                  className={`block w-full border-b border-white/5 px-4 py-3 text-left hover:bg-white/5 ${n.is_read ? 'opacity-60' : ''}`}>
-                  <p className="text-sm font-medium text-white">{!n.is_read && <span className="mr-1.5 inline-block h-2 w-2 rounded-full bg-brand-400" />}{n.title}</p>
-                  <p className="mt-0.5 text-xs text-slate-400">{n.message}</p>
-                  <p className="mt-1 text-[11px] text-slate-500">{timeAgo(n.created_at)}</p>
+                  className={`block w-full border-b border-stone-200 px-4 py-3 text-left hover:bg-stone-100 ${n.is_read ? 'opacity-60' : ''}`}>
+                  <p className="text-sm font-medium text-stone-900">{!n.is_read && <span className="mr-1.5 inline-block h-2 w-2 rounded-full bg-brand-500" />}{n.title}</p>
+                  <p className="mt-0.5 text-xs text-stone-600">{n.message}</p>
+                  <p className="mt-1 text-[11px] text-stone-500">{timeAgo(n.created_at)}</p>
                 </button>
               ))}
             </div>
             <button onClick={() => { setOpen(false); navigate(`/${profile.role}/notifications`) }}
-              className="block w-full py-2.5 text-center text-sm text-brand-300 hover:bg-white/5">View all</button>
+              className="block w-full py-2.5 text-center text-sm text-brand-700 hover:bg-stone-100">View all</button>
           </div>
       )}
     </div>

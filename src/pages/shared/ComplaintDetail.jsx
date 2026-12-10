@@ -45,7 +45,7 @@ export default function ComplaintDetail() {
 
   return (
     <>
-      <button onClick={() => navigate(-1)} className="mb-4 inline-flex items-center gap-1 text-sm text-slate-400 hover:text-white">
+      <button onClick={() => navigate(-1)} className="mb-4 inline-flex items-center gap-1 text-sm text-stone-600 hover:text-stone-900">
         <ArrowLeft size={16} /> Back
       </button>
       <PageHeader title={c.title} subtitle={`${c.hostel.name} · Room ${c.room?.room_number || '—'} · raised ${formatDateTime(c.created_at)}`}>
@@ -57,15 +57,15 @@ export default function ComplaintDetail() {
         <div className="space-y-6 lg:col-span-2">
           {/* Description */}
           <Card title="Details">
-            <p className="whitespace-pre-line text-slate-300">{c.description}</p>
+            <p className="whitespace-pre-line text-stone-700">{c.description}</p>
             <dl className="mt-5 grid gap-3 text-sm sm:grid-cols-2">
-              <div><dt className="text-slate-500">Category</dt><dd className="text-white">{titleCase(c.category)}</dd></div>
-              <div><dt className="text-slate-500">Assigned staff</dt><dd className="text-white">{c.staff ? `${c.staff.name} (${titleCase(c.staff.specialization)})` : 'Not assigned yet'}</dd></div>
-              {isStaff && <div><dt className="text-slate-500">Student</dt><dd className="text-white">{c.student.full_name} · {c.student.usn}</dd></div>}
-              {isStaff && <div><dt className="text-slate-500">Contact</dt><dd className="text-white">{c.student.phone || c.student.email}</dd></div>}
+              <div><dt className="text-stone-500">Category</dt><dd className="text-stone-900">{titleCase(c.category)}</dd></div>
+              <div><dt className="text-stone-500">Assigned staff</dt><dd className="text-stone-900">{c.staff ? `${c.staff.name} (${titleCase(c.staff.specialization)})` : 'Not assigned yet'}</dd></div>
+              {isStaff && <div><dt className="text-stone-500">Student</dt><dd className="text-stone-900">{c.student.full_name} · {c.student.usn}</dd></div>}
+              {isStaff && <div><dt className="text-stone-500">Contact</dt><dd className="text-stone-900">{c.student.phone || c.student.email}</dd></div>}
             </dl>
             {c.resolution_notes && (
-              <p className="mt-5 rounded-xl border border-emerald-400/20 bg-emerald-400/10 p-3 text-sm text-emerald-200">
+              <p className="mt-5 rounded-xl border border-emerald-200 bg-emerald-50 p-3 text-sm text-emerald-700">
                 <strong>Resolution:</strong> {c.resolution_notes}
               </p>
             )}
@@ -74,12 +74,12 @@ export default function ComplaintDetail() {
           {/* Photos (private bucket → signed URLs valid for 1 hour) */}
           <Card title={`Photographs (${c.images.length})`}>
             {c.images.length === 0 ? (
-              <p className="flex items-center gap-2 text-sm text-slate-400"><ImageOff size={16} /> No photos attached.</p>
+              <p className="flex items-center gap-2 text-sm text-stone-600"><ImageOff size={16} /> No photos attached.</p>
             ) : (
               <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
                 {c.images.map((img) => (
                   <button key={img.id} onClick={() => setPreview(data.urls[img.storage_path])}
-                    className="aspect-square overflow-hidden rounded-xl border border-white/10 hover:border-brand-400">
+                    className="aspect-square overflow-hidden rounded-xl border border-stone-200 hover:border-brand-500">
                     <img src={data.urls[img.storage_path]} alt={img.file_name} loading="lazy" className="h-full w-full object-cover" />
                   </button>
                 ))}
@@ -158,13 +158,13 @@ function FeedbackBox({ complaint, onDone, toast }) {
   const [busy, setBusy] = useState(false)
 
   if (complaint.status !== 'resolved') {
-    return <Card title="Feedback"><p className="text-sm text-slate-400">You can rate the work once the complaint is resolved.</p></Card>
+    return <Card title="Feedback"><p className="text-sm text-stone-600">You can rate the work once the complaint is resolved.</p></Card>
   }
   if (complaint.feedback_rating) {                                // already rated → show it
     return (
       <Card title="Student feedback">
-        <div className="flex gap-1">{[1, 2, 3, 4, 5].map((n) => <Star key={n} size={20} className={n <= complaint.feedback_rating ? 'fill-amber-300 text-amber-300' : 'text-slate-600'} />)}</div>
-        {complaint.feedback_comment && <p className="mt-2 text-sm text-slate-300">“{complaint.feedback_comment}”</p>}
+        <div className="flex gap-1">{[1, 2, 3, 4, 5].map((n) => <Star key={n} size={20} className={n <= complaint.feedback_rating ? 'fill-amber-400 text-amber-400' : 'text-stone-400'} />)}</div>
+        {complaint.feedback_comment && <p className="mt-2 text-sm text-stone-700">“{complaint.feedback_comment}”</p>}
       </Card>
     )
   }
@@ -187,7 +187,7 @@ function FeedbackBox({ complaint, onDone, toast }) {
       <div className="flex gap-1" role="radiogroup" aria-label="Rating">
         {[1, 2, 3, 4, 5].map((n) => (
           <button key={n} onClick={() => setRating(n)} aria-label={`${n} star`} role="radio" aria-checked={rating === n}>
-            <Star size={28} className={n <= rating ? 'fill-amber-300 text-amber-300' : 'text-slate-600 hover:text-amber-300'} />
+            <Star size={28} className={n <= rating ? 'fill-amber-400 text-amber-400' : 'text-stone-400 hover:text-amber-400'} />
           </button>
         ))}
       </div>

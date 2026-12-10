@@ -32,12 +32,12 @@ export default function ManageRooms() {
   const table = useTable(rows, { searchKeys: (r) => [r.room_number, r.room_type], initialSort: 'room_number', initialDir: 'asc' })
 
   const columns = [
-    { key: 'room_number', label: 'Room', sortable: true, render: (r) => <span className="font-medium text-white">{r.room_number}</span> },
+    { key: 'room_number', label: 'Room', sortable: true, render: (r) => <span className="font-medium text-stone-900">{r.room_number}</span> },
     { key: 'floor', label: 'Floor', sortable: true },
     { key: 'room_type', label: 'Type', sortable: true, render: (r) => titleCase(r.room_type) },
     { key: 'occupied', label: 'Occupancy', sortable: true, render: (r) => `${r.occupied} / ${r.capacity}` },
     { key: 'status', label: 'Status', render: (r) => <Badge status={r.status === 'available' && r.occupied >= r.capacity ? 'full' : r.status} /> },
-    { key: 'facilities', label: 'Facilities', render: (r) => <span className="text-xs text-slate-400">{r.facilities.join(', ')}</span> },
+    { key: 'facilities', label: 'Facilities', render: (r) => <span className="text-xs text-stone-600">{r.facilities.join(', ')}</span> },
     { key: 'id', label: '', render: (r) => <Button size="sm" variant="ghost" icon={Pencil} onClick={() => setEditing(r)}>Edit</Button> },
   ]
 

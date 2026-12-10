@@ -44,17 +44,17 @@ export default function ContactMessages() {
             <Card key={m.id}>
               <div className="flex items-start justify-between gap-3">
                 <div>
-                  <p className="font-semibold text-white">{m.name}</p>
-                  <p className="text-xs text-slate-500">{m.email} · {formatDateTime(m.created_at)}</p>
+                  <p className="font-semibold text-stone-900">{m.name}</p>
+                  <p className="text-xs text-stone-500">{m.email} · {formatDateTime(m.created_at)}</p>
                 </div>
                 <div className="flex gap-1">
                   <a href={`mailto:${m.email}?subject=Re: your HostelHub message`} aria-label="Reply by e-mail"
-                    className="rounded-lg p-2 text-slate-400 hover:bg-white/5 hover:text-white"><Reply size={16} /></a>
+                    className="rounded-lg p-2 text-stone-600 hover:bg-stone-100 hover:text-stone-900"><Reply size={16} /></a>
                   <button onClick={() => setDeleting(m)} aria-label="Delete message"
-                    className="rounded-lg p-2 text-slate-400 hover:bg-rose-500/10 hover:text-rose-300"><Trash2 size={16} /></button>
+                    className="rounded-lg p-2 text-stone-600 hover:bg-rose-50 hover:text-rose-700"><Trash2 size={16} /></button>
                 </div>
               </div>
-              <p className="mt-3 whitespace-pre-line text-slate-300">{m.message}</p>
+              <p className="mt-3 whitespace-pre-line text-stone-700">{m.message}</p>
             </Card>
           ))}
           <Pagination table={table} />

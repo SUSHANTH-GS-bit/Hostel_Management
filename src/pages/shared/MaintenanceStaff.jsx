@@ -61,7 +61,7 @@ export default function MaintenanceStaff() {
   }
 
   const columns = [
-    { key: 'name', label: 'Name', sortable: true, render: (s) => <span className="font-medium text-white">{s.name}</span> },
+    { key: 'name', label: 'Name', sortable: true, render: (s) => <span className="font-medium text-stone-900">{s.name}</span> },
     { key: 'specialization', label: 'Trade', sortable: true, render: (s) => titleCase(s.specialization) },
     { key: 'phone', label: 'Phone' },
     { key: 'hostel.name', label: 'Hostel', sortable: true, render: (s) => s.hostel?.name || 'All hostels' },
